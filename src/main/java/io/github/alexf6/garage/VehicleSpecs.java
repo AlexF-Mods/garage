@@ -28,8 +28,9 @@ public final class VehicleSpecs {
 
     public static final VehicleSpec MOTORCYCLE = VehicleSpec.builder("motorcycle")
             .size(0.85F, 1.25F)
-            // Sillín de dos niveles: conductor (tope 1.05, z de +0.09 a -0.25) y pasajero (tope 1.12, hasta -0.59)
-            .seats(new Vec3(0.0, 1.05, -0.08), new Vec3(0.0, 1.12, -0.42))
+            // Sillín de dos niveles: conductor (tope 1.05) y pasajero (tope 1.30, z de -0.47 a -0.81). El pasajero va
+            // más alto y atrás para ver por encima del conductor: más cerca, su cámara queda dentro de la cabeza
+            .seats(new Vec3(0.0, 1.05, 0.02), new Vec3(0.0, 1.30, -0.70))
             .color(0x1846C7) // azul Yamaha Racing Blue
             .chestRows(1) // alforja de 9 casillas
             .wheelRadius(0.375F) // rueda de 20 px a escala 0.60x = 12 px reales = radio 0.375 bloques

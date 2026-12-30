@@ -17,6 +17,21 @@ import org.junit.jupiter.api.Test;
 
 class VehicleSpecTest {
 
+    /** La cabeza mide 0.47 bloques: con menos distancia, la cámara de atrás queda pegada al de adelante. */
+    @Test
+    void ridersSittingInLineHaveRoomToSee() {
+        for (VehicleSpec spec : VehicleSpecs.ALL) {
+            for (int a = 0; a < spec.seats().size(); a++) {
+                for (int b = a + 1; b < spec.seats().size(); b++) {
+                    Vec3 front = spec.seats().get(a);
+                    Vec3 back = spec.seats().get(b);
+                    assertTrue(Math.abs(front.x - back.x) >= 0.5 || Math.abs(front.z - back.z) >= 0.7,
+                            spec.id() + ": asientos " + a + " y " + b);
+                }
+            }
+        }
+    }
+
     private static final Holder<SoundEvent> SOUND = Holder.direct(
             SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("garage", "test")));
     private static final List<Vec3> SEATS = List.of(new Vec3(0, 0.6, 0));

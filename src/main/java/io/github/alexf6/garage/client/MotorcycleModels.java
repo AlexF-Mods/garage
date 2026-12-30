@@ -164,7 +164,11 @@ public final class MotorcycleModels {
                 PartPose.offsetAndRotation(0.0F, -26.2F, 2.0F, 0.05F, 0.0F, 0.0F));
         bodywork.addOrReplaceChild("seat_rear", cube(84, 44)
                 .addBox(-4.0F, -2.0F, -4.5F, 8, 4, 9),
-                PartPose.offsetAndRotation(0.0F, -27.2F, 11.0F, 0.08F, 0.0F, 0.0F));
+                PartPose.offsetAndRotation(0.0F, -32.6F, 17.0F, 0.08F, 0.0F, 0.0F));
+        // Rampa que une los dos niveles; comparte la tapicería del sillín delantero
+        bodywork.addOrReplaceChild("seat_ramp", cube(50, 44)
+                .addBox(-3.5F, -2.0F, -4.5F, 7, 4, 9),
+                PartPose.offsetAndRotation(0.0F, -28.7F, 9.5F, 0.62F, 0.0F, 0.0F));
 
         bodywork.addOrReplaceChild("side_cowl_l", cube(120, 44)
                 .addBox(3.6F, -3.0F, -7.0F, 1, 6, 14),

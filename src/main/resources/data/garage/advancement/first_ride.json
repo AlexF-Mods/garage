@@ -1,0 +1,44 @@
+{
+  "parent": "garage:root",
+  "display": {
+    "icon": {
+      "id": "garage:motorcycle"
+    },
+    "title": {
+      "translate": "advancements.garage.first_ride.title"
+    },
+    "description": {
+      "translate": "advancements.garage.first_ride.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": [
+                "garage:car",
+                "garage:motorcycle",
+                "garage:motocarro",
+                "garage:motocarguero",
+                "garage:chiva",
+                "garage:twingo",
+                "garage:chalupa"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

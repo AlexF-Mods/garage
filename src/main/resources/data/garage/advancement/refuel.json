@@ -1,0 +1,45 @@
+{
+  "parent": "garage:first_ride",
+  "display": {
+    "icon": {
+      "id": "minecraft:coal"
+    },
+    "title": {
+      "translate": "advancements.garage.refuel.title"
+    },
+    "description": {
+      "translate": "advancements.garage.refuel.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "#minecraft:furnace_minecart_fuel"
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": [
+              "garage:car",
+              "garage:motorcycle",
+              "garage:motocarro",
+              "garage:motocarguero",
+              "garage:chiva",
+              "garage:twingo",
+              "garage:chalupa"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

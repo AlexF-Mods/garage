@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "garage:car"
+    },
+    "title": {
+      "translate": "advancements.garage.root.title"
+    },
+    "description": {
+      "translate": "advancements.garage.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:block/gray_concrete",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

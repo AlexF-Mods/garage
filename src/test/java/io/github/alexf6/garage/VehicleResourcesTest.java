@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
  */
 class VehicleResourcesTest {
 
-    private static final List<String> LANGS = List.of("en_us", "es_es", "es_ar");
+    private static final List<String> LANGS = List.of("en_us", "es_co", "es_es", "es_mx", "es_ar");
 
     @BeforeAll
     static void bootstrap() {
@@ -103,6 +103,19 @@ class VehicleResourcesTest {
             assertTrue(missing.isEmpty(), lang + " no tiene: " + missing);
             assertTrue(extra.isEmpty(), lang + " tiene de más: " + extra);
         }
+    }
+
+    @Test
+    void cadaLogroTieneTextosYElDeSubirseATodosLosIncluye() throws Exception {
+        for (String name : new String[] {"root", "first_ride", "refuel", "paint", "ride_chiva", "ride_chalupa", "ride_all"}) {
+            JsonObject strings = json("assets/garage/lang/en_us.json");
+            assertExists("data/garage/advancement/" + name + ".json");
+            assertTrue(strings.has("advancements.garage." + name + ".title"), name);
+            assertTrue(strings.has("advancements.garage." + name + ".description"), name);
+        }
+        Set<String> vehicles = new HashSet<>();
+        VehicleSpecs.ALL.forEach(spec -> vehicles.add(spec.id()));
+        assertEquals(vehicles, json("data/garage/advancement/ride_all.json").getAsJsonObject("criteria").keySet());
     }
 
     @Test

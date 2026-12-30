@@ -1,0 +1,138 @@
+{
+  "parent": "garage:ride_chiva",
+  "display": {
+    "icon": {
+      "id": "garage:twingo"
+    },
+    "title": {
+      "translate": "advancements.garage.ride_all.title"
+    },
+    "description": {
+      "translate": "advancements.garage.ride_all.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "car": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:car"
+            }
+          }
+        }
+      }
+    },
+    "motorcycle": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:motorcycle"
+            }
+          }
+        }
+      }
+    },
+    "motocarro": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:motocarro"
+            }
+          }
+        }
+      }
+    },
+    "motocarguero": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:motocarguero"
+            }
+          }
+        }
+      }
+    },
+    "chiva": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:chiva"
+            }
+          }
+        }
+      }
+    },
+    "twingo": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:twingo"
+            }
+          }
+        }
+      }
+    },
+    "chalupa": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:chalupa"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "car"
+    ],
+    [
+      "motorcycle"
+    ],
+    [
+      "motocarro"
+    ],
+    [
+      "motocarguero"
+    ],
+    [
+      "chiva"
+    ],
+    [
+      "twingo"
+    ],
+    [
+      "chalupa"
+    ]
+  ]
+}

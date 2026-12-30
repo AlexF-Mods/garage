@@ -22,5 +22,19 @@
 	"message.garage.radio.off": "Radio: Off",
 	"message.garage.radio.track": "Radio: Track %s",
 	"subtitles.garage.chiva_radio": "Vehicle radio plays",
-	"modmenu.descriptionTranslation.garage": "Vehicles for Minecraft: a Willys Jeep, a Yamaha XTZ 125 enduro bike, a Bajaj RE auto rickshaw, a 200cc cargo trike with a 54-slot bed, a Colombian Chiva bus for 8 passengers, a Renault Twingo and a Colombian river Chalupa boat, with fuel, storage, dyeable bodies and a horn."
+	"modmenu.descriptionTranslation.garage": "Vehicles for Minecraft: a Willys Jeep, a Yamaha XTZ 125 enduro bike, a Bajaj RE auto rickshaw, a 200cc cargo trike with a 54-slot bed, a Colombian Chiva bus for 8 passengers, a Renault Twingo and a Colombian river Chalupa boat, with fuel, storage, dyeable bodies and a horn.",
+	"advancements.garage.root.title": "Start Your Engines",
+	"advancements.garage.root.description": "Craft a vehicle, or buy one from the mechanic if you have comerciocriollo",
+	"advancements.garage.first_ride.title": "Hop In, There Is Room",
+	"advancements.garage.first_ride.description": "Get in a vehicle",
+	"advancements.garage.refuel.title": "Fill It Up",
+	"advancements.garage.refuel.description": "Put coal in a vehicle",
+	"advancements.garage.paint.title": "Fresh Paint",
+	"advancements.garage.paint.description": "Paint a vehicle with a dye",
+	"advancements.garage.ride_chiva.title": "Party Bus",
+	"advancements.garage.ride_chiva.description": "Get on a chiva",
+	"advancements.garage.ride_chalupa.title": "Down the River",
+	"advancements.garage.ride_chalupa.description": "Get in a chalupa",
+	"advancements.garage.ride_all.title": "Licensed for Everything",
+	"advancements.garage.ride_all.description": "Ride all seven vehicles"
 }

@@ -22,5 +22,19 @@
 	"message.garage.radio.off": "Radio: Apagada",
 	"message.garage.radio.track": "Radio: Pista %s",
 	"subtitles.garage.chiva_radio": "Suena la radio del vehículo",
-	"modmenu.descriptionTranslation.garage": "Vehículos para Minecraft: un Jeep Willys, una moto Enduro Yamaha XTZ 125, un motocarro Bajaj RE (Torito), un motocarguero de 200cc con platón de 54 casillas, una Chiva colombiana de 8 asientos, un Renault Twingo y una Chalupa fluvial colombiana, con combustible, baúl, colores y bocina."
+	"modmenu.descriptionTranslation.garage": "Vehículos para Minecraft: un Jeep Willys, una moto Enduro Yamaha XTZ 125, un motocarro Bajaj RE (Torito), un motocarguero de 200cc con platón de 54 casillas, una Chiva colombiana de 8 asientos, un Renault Twingo y una Chalupa fluvial colombiana, con combustible, baúl, colores y bocina.",
+	"advancements.garage.root.title": "Listos los motores",
+	"advancements.garage.root.description": "Fabricá un vehículo o compráselo al mecánico, si tenés comerciocriollo",
+	"advancements.garage.first_ride.title": "Súbale que hay puesto",
+	"advancements.garage.first_ride.description": "Subite a un vehículo",
+	"advancements.garage.refuel.title": "Tanque lleno",
+	"advancements.garage.refuel.description": "Echale carbón a un vehículo",
+	"advancements.garage.paint.title": "Latonería y pintura",
+	"advancements.garage.paint.description": "Pintá un vehículo con un tinte",
+	"advancements.garage.ride_chiva.title": "¡Que viva la chiva!",
+	"advancements.garage.ride_chiva.description": "Subite a una chiva",
+	"advancements.garage.ride_chalupa.title": "Río abajo",
+	"advancements.garage.ride_chalupa.description": "Subite a una chalupa",
+	"advancements.garage.ride_all.title": "Pase en todas las categorías",
+	"advancements.garage.ride_all.description": "Subite a los siete vehículos"
 }

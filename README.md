@@ -143,7 +143,8 @@ movimiento observado, así que se ven igual para todos sin paquetes extra.
 |---|---|
 | `MotorVehicleEntity` | Entidad única de todos los vehículos: estado, combustible, asientos e interacciones. Lo que cambia de uno a otro lo dicta su `VehicleSpec` |
 | `ChestVehicleEntity` | Base con el baúl de 1 a 6 filas: guardado, menú, botín y vaciado al destruirse |
-| `VehicleSpec`, `VehicleSpecs` | Datos de cada vehículo (tamaño, asientos, color, baúl, ruedas, tonos, bocina, inclinación, manejo) y catálogo `ALL` |
+| `VehicleSpec`, `VehicleSpecs` | Datos de cada vehículo (tamaño, asientos, color, baúl, ruedas, motor, bocina, inclinación, manejo) y catálogo `ALL` |
+| `ModSounds` | Sonidos propios: ralentí, marcha y bocina de cada tipo de motor |
 | `ModVehicles`, `VehicleItem` | Registro de la entidad y el ítem de cada `VehicleSpec` (desde `onInitialize`) e ítem que lo pone conservando color y nombre |
 | `RunOverPusher`, `DismountLocator` | Atropello y empuje de criaturas (servidor, con la velocidad acotada) y punto por donde baja cada pasajero |
 | `upgrade/VehicleUpgrade`, `UpgradeSet` | Las mejoras y lo que cambian (manejo, filas de baúl, tanque): lógica pura |
@@ -152,6 +153,7 @@ movimiento observado, así que se ven igual para todos sin paquetes extra.
 | `physics/VehicleMath` | Funciones puras de la entidad: rumbo, giro directo, salida, empuje, rodado, dirección visual y combustible |
 | `physics/VehicleTuning`, `VehicleInput` | Parámetros de un vehículo (`WILLYS`, `ENDURO`, `MOTOCARRO`, `MOTOCARGUERO`, `CHIVA`, `TWINGO`, `CHALUPA`) con sus límites, y entrada inmutable del conductor |
 | `physics/VehicleAnimation` | Estado de animación visual (rodado, dirección, inclinación y suspensión), solo en el cliente |
+| `physics/EngineMix` | Funciones puras del sonido del motor: volumen y tono de cada bucle según la velocidad |
 | `physics/Suspension` | Resortes del cabeceo, el balanceo y el rebote (solo visual) |
 | `config/GarageConfig`, `ClientConfig` | Leen, completan, validan y respaldan `config/garage.json` (servidor) y `config/garage-client.json` (cliente); `ConfigFiles` aporta la copia `.bak` y la escritura atómica |
 | `network/HornPayload`, `RadioPayload`, `TuningSyncPayload` | Paquetes: bocina y radio (cliente → servidor) y manejo de cada vehículo (servidor → cliente, al conectar) |
@@ -166,14 +168,17 @@ movimiento observado, así que se ven igual para todos sin paquetes extra.
 | `client/ChivaModels` | Modelo de la chiva en dos capas (~8 bloques de largo): capó, guardabarros y faldones teñibles, parrilla, parabrisas transparente, 4 bancas, decoración típica, techo azul, capacete de madera, escalera trasera y 4 llantas |
 | `client/TwingoModels` | Modelo del Renault Twingo en dos capas (escala `0.625x`): carrocería monovolumen teñible, bómperes bitono con exploradoras, faros ojo de rana, placas `twingo`, calcomanía floral, interior con velocímetro central, volante giratorio y 4 rines de 5 radios |
 | `client/ChalupaModels` | Modelo de la Chalupa fluvial en dos capas (escala `0.625x`): casco en V teñible, quilla azul marino, franja roja y blanca, techo rojiblanco con parrilla, carga colombiana y bicicleta, matrícula `RN° 10320643`, 6 asientos de franjas rojiazules, bandera ondeante y motor fuera de borda `YAMAHA` giratorio con hélice activa |
-| `client/EngineSound`, `client/RadioSound` | Motor en bucle cuyo tono sube con la velocidad y radio espacial 3D que sigue a la Chiva |
+| `client/EngineSound`, `client/RadioSound` | Los dos bucles del motor (ralentí y marcha), que siguen al vehículo, y radio espacial 3D |
 
 Para agregar otro vehículo:
 
 1. Un `VehicleTuning` nuevo en `physics/` (o reutilizar uno) y una entrada en `VehicleSpecs` con `VehicleSpec.builder`
    (incluida en `ALL`). La `y` de cada asiento es la parte de arriba del cojín: más baja, el jugador se hunde.
 2. Su modelo (`*Models` con las capas `BODY` y `TRIM`) y una entrada en `client/ClientVehicles`.
-3. Datos: textura de entidad, textura e `items/*.json` e ítem, receta y claves de `lang/` en los tres idiomas.
+3. Datos: textura de entidad, textura e `items/*.json` e ítem, receta y claves de `lang/` en los cinco idiomas.
+4. Motor y bocina: reutiliza una entrada de `ModSounds` cambiando los tonos (el motocarguero suena más grave que el
+   motocarro con los mismos archivos) o agrega otra con sus tres `.ogg` mono y sus entradas en `sounds.json`. Los
+   dos del motor deben repetirse sin corte; `VehicleResourcesTest` falla si falta un archivo.
 
 No hace falta tocar `VehiclePhysics`, `MotorVehicleEntity`, `ModVehicles` ni `GarageClient`. `ClientVehicles` falla al
 arrancar si falta la entrada de algún vehículo.
@@ -183,7 +188,11 @@ Para agregar una mejora: una entrada **al final** de `VehicleUpgrade` (el orden 
 Reglas del modelo: las piezas solo se tocan, nunca se solapan con caras en el mismo plano (si no, parpadean). Todo lo
 que no son ruedas cuelga de `chassis`, para que la suspensión mueva la carrocería sin mover las ruedas.
 
+### Sonidos
+
+Los motores y las bocinas se generaron con IA (Stable Audio 3 Small SFX, mediante SFX Forge); no son grabaciones. Después
+se recortaron y nivelaron, y los motores se cerraron en bucle.
+
 ### Pendiente
 
-- El motor usa el sonido del minecart a falta de un sonido propio.
 - La radio no trae música: cada jugador pone sus archivos `.ogg` en `config/garage/radio/` (se crea al arrancar y se relee al pulsar `R`). Cada jugador oye **su** carpeta, y la pista se elige por número: para oír lo mismo que el conductor hay que tener los mismos archivos con los mismos nombres; si falta el archivo de esa posición no suena nada. Los `.ogg` mono suenan en 3D (alcance en `radioRange`); los estéreo suenan sin posición.

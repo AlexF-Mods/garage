@@ -6,6 +6,7 @@ Todos los cambios notables de este mod se documentan aquí. El formato sigue
 ## [Unreleased]
 
 ### Added
+- Motor y bocina propios para cada tipo de vehículo (Yipao, moto, tres ruedas, chiva, Twingo y chalupa), en vez del minecart y los bloques musicales de Minecraft. El motor pasa del ralentí a la marcha según la velocidad (`EngineMix`) y la bocina tiene subtítulo. Cliente y servidor deben ser de la misma versión.
 - Mejoras de vehículo: motor reforzado, tanque grande, baúl ampliado y llantas de taco. Se montan con clic derecho, se conservan al romper el vehículo y tienen receta y dos logros. Cliente y servidor deben ser de la misma versión.
 - Siete logros en una pestaña propia.
 - Traducciones `es_co` y `es_mx`: en esos idiomas el mod salía en inglés.

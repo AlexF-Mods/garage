@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.alexf6.garage.upgrade.VehicleUpgrade;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.sounds.SoundEvent;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -104,6 +106,25 @@ class VehicleResourcesTest {
             assertTrue(strings.has("item.garage." + id), id);
             assertTrue(strings.has("item.garage." + id + ".tooltip"), id);
         }
+    }
+
+    @Test
+    void cadaSonidoTieneSusArchivosYLasBocinasSubtitulo() throws Exception {
+        JsonObject sounds = json("assets/garage/sounds.json");
+        JsonObject strings = json("assets/garage/lang/en_us.json");
+        Set<String> registered = new HashSet<>();
+        for (SoundEvent event : ModSounds.all()) {
+            String path = event.location().getPath();
+            assertTrue(registered.add(path), "repetido: " + path);
+            assertTrue(sounds.has(path), "sounds.json no tiene " + path);
+            JsonObject entry = sounds.getAsJsonObject(path);
+            assertFalse(entry.getAsJsonArray("sounds").isEmpty(), path);
+            for (JsonElement file : entry.getAsJsonArray("sounds")) {
+                assertExists("assets/garage/sounds/" + file.getAsString().substring("garage:".length()) + ".ogg");
+            }
+            if (path.startsWith("horn.")) assertTrue(strings.has(entry.get("subtitle").getAsString()), path);
+        }
+        assertEquals(registered, sounds.keySet());
     }
 
     @Test

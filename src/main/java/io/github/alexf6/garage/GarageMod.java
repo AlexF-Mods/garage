@@ -24,6 +24,7 @@ public class GarageMod implements ModInitializer {
     @Override
     public void onInitialize() {
         GarageConfig.load(FabricLoader.getInstance().getConfigDir().resolve(GarageConfig.FILE_NAME));
+        ModSounds.register();
         ModUpgrades.register();
         ModVehicles.register();
 

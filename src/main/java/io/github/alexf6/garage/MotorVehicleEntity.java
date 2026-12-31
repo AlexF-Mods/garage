@@ -580,7 +580,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         VehicleSpec.Horn horn = spec.horn();
         hornCooldown = horn.cooldownTicks();
         for (float pitch : horn.pitches()) {
-            level().playSound(null, getX(), getY(), getZ(), horn.sound().value(), SoundSource.NEUTRAL,
+            level().playSound(null, getX(), getY(), getZ(), horn.sound(), SoundSource.NEUTRAL,
                     horn.volume(), pitch);
         }
     }

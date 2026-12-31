@@ -3,7 +3,6 @@ package io.github.alexf6.garage;
 import io.github.alexf6.garage.physics.VehicleTuning;
 import java.util.List;
 import java.util.function.Supplier;
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.phys.Vec3;
 
@@ -24,8 +23,7 @@ import net.minecraft.world.phys.Vec3;
  * @param wheelRadius    radio de las ruedas (bloques); fija cuánto giran al avanzar
  * @param headTurnLimit  grados que puede girar la cabeza un pasajero respecto al vehículo
  * @param directTurnRate grados por tick que gira con A/D en el aire o casi detenido
- * @param idlePitch      tono del motor en ralentí
- * @param topPitch       tono del motor a velocidad máxima
+ * @param engine         sonido del motor y sus tonos
  * @param leanPerSteer   inclinación lateral (radianes) por radián de dirección a velocidad máxima; 0 = no se inclina
  * @param horn           bocina
  * @param tuning         manejo; es un {@code Supplier} porque el del Jeep depende de la config
@@ -44,8 +42,7 @@ public record VehicleSpec(
         float wheelRadius,
         float headTurnLimit,
         float directTurnRate,
-        float idlePitch,
-        float topPitch,
+        Engine engine,
         float leanPerSteer,
         Horn horn,
         Supplier<VehicleTuning> tuning,
@@ -71,9 +68,10 @@ public record VehicleSpec(
         if (!(wheelRadius > 0)) throw invalid(id, "wheelRadius debe ser positivo");
         if (!(headTurnLimit > 0 && headTurnLimit <= 180.0F)) throw invalid(id, "headTurnLimit debe estar en (0, 180]");
         if (!(directTurnRate >= 0)) throw invalid(id, "directTurnRate no puede ser negativo");
-        if (!(idlePitch > 0) || !(topPitch >= idlePitch)) throw invalid(id, "los tonos deben cumplir 0 < idle <= top");
         if (!(leanPerSteer >= 0)) throw invalid(id, "leanPerSteer no puede ser negativo");
-        if (horn == null || tuning == null) throw invalid(id, "horn y tuning son obligatorios");
+        if (engine == null || horn == null || tuning == null) {
+            throw invalid(id, "engine, horn y tuning son obligatorios");
+        }
         if (!(impactMultiplier > 0)) throw invalid(id, "impactMultiplier debe ser positivo");
     }
 
@@ -82,10 +80,31 @@ public record VehicleSpec(
     }
 
     /**
+     * Motor: dos bucles que se mezclan según la velocidad (ver {@code EngineMix}).
+     *
+     * @param idle      bucle en ralentí
+     * @param drive     bucle en marcha
+     * @param idlePitch tono del ralentí, de {@value #MIN_PITCH} a {@value #MAX_PITCH}; 1 = como está grabado
+     * @param topPitch  tono de la marcha a velocidad máxima; no menor que {@code idlePitch}
+     */
+    public record Engine(SoundEvent idle, SoundEvent drive, float idlePitch, float topPitch) {
+        /** Fuera de este rango el juego recorta el tono y el motor dejaría de subir. */
+        public static final float MIN_PITCH = 0.5F;
+        public static final float MAX_PITCH = 2.0F;
+
+        public Engine {
+            if (idle == null || drive == null) throw new IllegalArgumentException("el motor necesita sus dos sonidos");
+            if (!(idlePitch >= MIN_PITCH) || !(topPitch >= idlePitch) || !(topPitch <= MAX_PITCH)) {
+                throw new IllegalArgumentException("los tonos deben cumplir 0.5 <= idle <= top <= 2");
+            }
+        }
+    }
+
+    /**
      * @param cooldownTicks ticks mínimos entre dos bocinazos
      * @param pitches       un sonido por cada tono, todos a la vez
      */
-    public record Horn(int cooldownTicks, Holder<SoundEvent> sound, float volume, List<Float> pitches) {
+    public record Horn(int cooldownTicks, SoundEvent sound, float volume, List<Float> pitches) {
         public Horn {
             if (cooldownTicks < 0) throw new IllegalArgumentException("cooldownTicks no puede ser negativo");
             if (sound == null) throw new IllegalArgumentException("la bocina necesita un sonido");
@@ -114,8 +133,7 @@ public record VehicleSpec(
         private float wheelRadius = Float.NaN;
         private float headTurnLimit = Float.NaN;
         private float directTurnRate = Float.NaN;
-        private float idlePitch = Float.NaN;
-        private float topPitch = Float.NaN;
+        private Engine engine;
         private float leanPerSteer;
         private Horn horn;
         private Supplier<VehicleTuning> tuning;
@@ -171,10 +189,9 @@ public record VehicleSpec(
             return this;
         }
 
-        /** Tono del motor en ralentí y a velocidad máxima. */
-        public Builder enginePitch(float idle, float top) {
-            this.idlePitch = idle;
-            this.topPitch = top;
+        /** Motor: bucles de ralentí y de marcha, y tono en ralentí y a velocidad máxima. */
+        public Builder engine(SoundEvent idle, SoundEvent drive, float idlePitch, float topPitch) {
+            this.engine = new Engine(idle, drive, idlePitch, topPitch);
             return this;
         }
 
@@ -185,7 +202,7 @@ public record VehicleSpec(
         }
 
         /** Bocina: un sonido por cada tono, todos a la vez, y ticks mínimos entre bocinazos. */
-        public Builder horn(int cooldownTicks, Holder<SoundEvent> sound, float volume, Float... pitches) {
+        public Builder horn(int cooldownTicks, SoundEvent sound, float volume, Float... pitches) {
             this.horn = new Horn(cooldownTicks, sound, volume, List.of(pitches));
             return this;
         }
@@ -222,7 +239,7 @@ public record VehicleSpec(
         /** @throws IllegalArgumentException si falta un dato o alguno es imposible */
         public VehicleSpec build() {
             return new VehicleSpec(id, width, height, seats, defaultColor, containerRows, wheelRadius,
-                    headTurnLimit, directTurnRate, idlePitch, topPitch, leanPerSteer, horn, tuning, mobsCanBoard,
+                    headTurnLimit, directTurnRate, engine, leanPerSteer, horn, tuning, mobsCanBoard,
                     hasRadio, watercraft, impactMultiplier);
         }
     }

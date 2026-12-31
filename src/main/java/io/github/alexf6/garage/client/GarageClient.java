@@ -158,7 +158,9 @@ public class GarageClient implements ClientModInitializer {
         // Un sonido de motor por vehículo cargado (y radio si el vehículo la soporta)
         ClientEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof MotorVehicleEntity vehicle) {
-                Minecraft.getInstance().getSoundManager().play(new EngineSound(vehicle));
+                for (EngineSound.Loop loop : EngineSound.Loop.values()) {
+                    Minecraft.getInstance().getSoundManager().play(new EngineSound(vehicle, loop));
+                }
                 if (vehicle.spec().hasRadio()) {
                     radioVehicles.put(vehicle.getId(), new ActiveRadio(vehicle));
                 }

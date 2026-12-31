@@ -3,7 +3,6 @@ package io.github.alexf6.garage;
 import io.github.alexf6.garage.config.GarageConfig;
 import io.github.alexf6.garage.physics.VehicleTuning;
 import java.util.List;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.phys.Vec3;
 
 /** Catálogo de vehículos del mod. Para añadir uno basta otra entrada aquí y en {@link #ALL}. */
@@ -19,10 +18,10 @@ public final class VehicleSpecs {
             .wheelRadius(0.375F)
             .headTurnLimit(105.0F)
             .directTurnRate(1.2F)
-            .enginePitch(0.5F, 1.4F)
+            .engine(ModSounds.JEEP.idle(), ModSounds.JEEP.drive(), 1.1F, 1.45F)
             .hasRadio(true)
             .impactMultiplier(1.20F)
-            .horn(20, SoundEvents.NOTE_BLOCK_PLING, 1.4F, 0.6F, 0.75F)
+            .horn(20, ModSounds.JEEP.horn(), 1.4F, 1.0F)
             .tuning(GarageConfig::carTuning)
             .build();
 
@@ -36,11 +35,11 @@ public final class VehicleSpecs {
             .wheelRadius(0.375F) // rueda de 20 px a escala 0.60x = 12 px reales = radio 0.375 bloques
             .headTurnLimit(85.0F)
             .directTurnRate(2.8F)
-            .enginePitch(0.7F, 1.7F)
+            .engine(ModSounds.MOTORCYCLE.idle(), ModSounds.MOTORCYCLE.drive(), 1.3F, 1.7F)
             .leanPerSteer(0.48F)
             .mobsCanBoard(false) // una moto no es para criaturas
             .impactMultiplier(0.50F)
-            .horn(15, SoundEvents.NOTE_BLOCK_BELL, 1.2F, 1.4F)
+            .horn(15, ModSounds.MOTORCYCLE.horn(), 1.2F, 1.0F)
             .tuning(() -> VehicleTuning.ENDURO)
             .build();
 
@@ -52,9 +51,9 @@ public final class VehicleSpecs {
             .wheelRadius(0.3125F) // rin de 10 px = radio 5 px (5/16)
             .headTurnLimit(105.0F)
             .directTurnRate(1.2F)
-            .enginePitch(0.65F, 1.55F)
+            .engine(ModSounds.THREE_WHEELER.idle(), ModSounds.THREE_WHEELER.drive(), 1.05F, 1.4F)
             .impactMultiplier(0.75F)
-            .horn(20, SoundEvents.NOTE_BLOCK_BELL, 1.4F, 1.6F, 1.9F)
+            .horn(20, ModSounds.THREE_WHEELER.horn(), 1.4F, 1.0F)
             .tuning(() -> VehicleTuning.MOTOCARRO)
             .build();
 
@@ -66,9 +65,9 @@ public final class VehicleSpecs {
             .wheelRadius(0.35F) // rin de carga de 0.35
             .headTurnLimit(85.0F)
             .directTurnRate(1.8F)
-            .enginePitch(0.60F, 1.50F)
+            .engine(ModSounds.THREE_WHEELER.idle(), ModSounds.THREE_WHEELER.drive(), 0.9F, 1.2F)
             .impactMultiplier(0.90F)
-            .horn(20, SoundEvents.NOTE_BLOCK_BELL, 1.4F, 1.3F, 1.6F)
+            .horn(20, ModSounds.THREE_WHEELER.horn(), 1.4F, 0.85F)
             .tuning(() -> VehicleTuning.MOTOCARGUERO)
             .build();
 
@@ -84,10 +83,10 @@ public final class VehicleSpecs {
             .wheelRadius(0.56875F) // llanta de camión (7 px * 1.30x = 9.1 px)
             .headTurnLimit(105.0F)
             .directTurnRate(0.9F)
-            .enginePitch(0.45F, 1.25F)
+            .engine(ModSounds.CHIVA.idle(), ModSounds.CHIVA.drive(), 1.0F, 1.3F)
             .hasRadio(true)
             .impactMultiplier(1.60F)
-            .horn(25, SoundEvents.NOTE_BLOCK_PLING, 1.5F, 0.5F, 0.63F)
+            .horn(25, ModSounds.CHIVA.horn(), 1.5F, 1.0F)
             .tuning(() -> VehicleTuning.CHIVA)
             .build();
 
@@ -101,10 +100,10 @@ public final class VehicleSpecs {
             .wheelRadius(0.3125F) // llanta de 16 px a escala 0.625x = radio 5/16 bloques
             .headTurnLimit(105.0F)
             .directTurnRate(1.5F)
-            .enginePitch(0.60F, 1.55F)
+            .engine(ModSounds.TWINGO.idle(), ModSounds.TWINGO.drive(), 1.0F, 1.4F)
             .hasRadio(true)
             .impactMultiplier(0.95F)
-            .horn(18, SoundEvents.NOTE_BLOCK_PLING, 1.35F, 0.85F, 1.06F)
+            .horn(18, ModSounds.TWINGO.horn(), 1.35F, 1.0F)
             .tuning(() -> VehicleTuning.TWINGO)
             .build();
 
@@ -119,12 +118,12 @@ public final class VehicleSpecs {
             .wheelRadius(0.25F) // hélice del motor fuera de borda
             .headTurnLimit(105.0F)
             .directTurnRate(1.2F)
-            .enginePitch(0.55F, 1.50F)
+            .engine(ModSounds.CHALUPA.idle(), ModSounds.CHALUPA.drive(), 1.0F, 1.35F)
             .mobsCanBoard(false)
             .hasRadio(true)
             .watercraft(true)
             .impactMultiplier(1.10F)
-            .horn(20, SoundEvents.NOTE_BLOCK_PLING, 1.45F, 0.52F, 0.65F)
+            .horn(20, ModSounds.CHALUPA.horn(), 1.45F, 1.0F)
             .tuning(() -> VehicleTuning.CHALUPA)
             .build();
 

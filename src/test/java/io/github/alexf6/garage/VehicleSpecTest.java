@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.github.alexf6.garage.physics.VehicleTuning;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.phys.Vec3;
@@ -32,14 +31,17 @@ class VehicleSpecTest {
         }
     }
 
-    private static final Holder<SoundEvent> SOUND = Holder.direct(
-            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("garage", "test")));
+    private static final SoundEvent SOUND =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("garage", "test"));
+    private static final SoundEvent DRIVE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("garage", "drive"));
     private static final List<Vec3> SEATS = List.of(new Vec3(0, 0.6, 0));
     private static final VehicleSpec.Horn HORN = new VehicleSpec.Horn(10, SOUND, 1.0F, List.of(1.0F));
 
     private static VehicleSpec spec(String id, float width, List<Vec3> seats, int color, int rows,
                                     float wheel, float head, float idle, float top, float lean) {
-        return new VehicleSpec(id, width, 1.0F, seats, color, rows, wheel, head, 1.0F, idle, top, lean, HORN,
+        return new VehicleSpec(id, width, 1.0F, seats, color, rows, wheel, head, 1.0F,
+                new VehicleSpec.Engine(SOUND, SOUND, idle, top), lean, HORN,
                 () -> VehicleTuning.WILLYS, true, false, false, 1.0F);
     }
 
@@ -105,6 +107,17 @@ class VehicleSpecTest {
     }
 
     @Test
+    void elMotorNecesitaSusDosSonidosYTonosQueElJuegoNoRecorte() {
+        assertThrows(IllegalArgumentException.class, () -> new VehicleSpec.Engine(null, DRIVE, 1.0F, 1.2F));
+        assertThrows(IllegalArgumentException.class, () -> new VehicleSpec.Engine(SOUND, null, 1.0F, 1.2F));
+        for (float[] pitches : new float[][] {{0.4F, 1.0F}, {1.0F, 2.1F}, {1.2F, 1.0F}, {Float.NaN, 1.0F}, {1.0F, Float.NaN}}) {
+            assertThrows(IllegalArgumentException.class,
+                    () -> new VehicleSpec.Engine(SOUND, DRIVE, pitches[0], pitches[1]), pitches[0] + " a " + pitches[1]);
+        }
+        assertDoesNotThrow(() -> new VehicleSpec.Engine(SOUND, DRIVE, 0.5F, 2.0F));
+    }
+
+    @Test
     void laBocinaNecesitaSonidoYVolumenPositivo() {
         assertThrows(IllegalArgumentException.class, () -> new VehicleSpec.Horn(10, null, 1.0F, List.of(1.0F)));
         for (float volume : new float[] {0.0F, -1.0F, Float.NaN}) {
@@ -137,7 +150,7 @@ class VehicleSpecTest {
                 .wheelRadius(0.3F)
                 .headTurnLimit(90.0F)
                 .directTurnRate(1.0F)
-                .enginePitch(0.5F, 1.5F)
+                .engine(SOUND, DRIVE, 0.5F, 1.5F)
                 .horn(10, SOUND, 1.0F, 1.0F, 1.2F)
                 .tuning(TUNING);
     }
@@ -148,7 +161,7 @@ class VehicleSpecTest {
     void elBuilderAsignaCadaDatoASuCampo() {
         VehicleSpec spec = complete().leanPerSteer(0.4F).build();
         assertEquals(new VehicleSpec("bike", 1.0F, 1.2F, List.of(new Vec3(0, 0.6, 0)), 0xFF0000, 1, 0.3F, 90.0F,
-                1.0F, 0.5F, 1.5F, 0.4F, new VehicleSpec.Horn(10, SOUND, 1.0F, List.of(1.0F, 1.2F)), TUNING, true,
+                1.0F, new VehicleSpec.Engine(SOUND, DRIVE, 0.5F, 1.5F), 0.4F, new VehicleSpec.Horn(10, SOUND, 1.0F, List.of(1.0F, 1.2F)), TUNING, true,
                 false, false, 1.0F), spec);
     }
 
@@ -194,6 +207,9 @@ class VehicleSpecTest {
         assertThrows(IllegalArgumentException.class, () -> complete().seats().build(), "sin asientos");
         assertThrows(IllegalArgumentException.class, () -> complete().tuning(null).build(), "sin manejo");
         assertThrows(IllegalArgumentException.class, () -> complete().chestRows(0).build(), "sin baúl");
+        assertThrows(IllegalArgumentException.class, () -> VehicleSpec.builder("x").size(1.0F, 1.0F).seats(Vec3.ZERO).color(0)
+                .chestRows(1).wheelRadius(0.3F).headTurnLimit(90.0F).directTurnRate(1.0F).horn(10, SOUND, 1.0F, 1.0F)
+                .tuning(TUNING).build(), "sin motor");
         assertThrows(IllegalArgumentException.class, () -> complete().directTurnRate(Float.NaN).build());
     }
 }

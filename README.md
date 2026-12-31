@@ -3,19 +3,21 @@
 Fabric, Minecraft 26.3, Java 25. Vehículos para Minecraft. Incluye un Jeep Willys "Yipao" cafetero de 4
 asientos, una moto Enduro (Yamaha XTZ 125) de 2 asientos, un Motocarro urbano (Bajaj RE / "Torito") de 3 asientos, un
 Motocarguero (trimoto de carga 200cc) con platón, una Chiva colombiana (bus escalera) de 8 asientos con capacete, un
-Renault Twingo compacto de 4 asientos y una Chalupa fluvial colombiana de 6 asientos con motor fuera de borda, con
-combustible, baúl, colores, bocina y física reactiva; el mod está pensado para sumar más vehículos. Hay que tener el
-mod en cliente y servidor.
+Renault Twingo compacto de 4 asientos, una Chalupa fluvial colombiana de 6 asientos con motor fuera de borda, un Taxi
+amarillo de 4 asientos, un Autobús urbano (buseta) de 11 asientos y una Bicicleta con cesta, con combustible, baúl,
+colores, bocina y física reactiva; el mod está pensado para sumar más vehículos. Hay que tener el mod en cliente y
+servidor.
 
 ## Uso
 
 - **Poner el vehículo:** clic derecho con el ítem sobre un bloque (la Chalupa también se puede poner directamente sobre el agua). Queda mirando hacia donde miras.
-- **Subir:** clic derecho sobre el vehículo. El primer jugador en subir conduce (4 asientos en el Yipao y en el Twingo, 2 en tándem en la moto, 3 en el motocarro, 1 en el motocarguero, 8 en la chiva y 6 en la chalupa).
+- **Subir:** clic derecho sobre el vehículo. El primer jugador en subir conduce (4 asientos en el Yipao y en el Twingo, 2 en tándem en la moto, 3 en el motocarro, 1 en el motocarguero, 8 en la chiva, 6 en la chalupa, 4 en el taxi, 11 en el autobús y 1 en la bicicleta).
 - **Bajar:** shift. Sales por la puerta o costado de tu asiento; si ese lado está tapado, por el otro.
 - **Combustible:** clic derecho con carbón o carbón vegetal. Cada unidad da 80 s de acelerador y el tanque lleno 10 min.
   Solo se gasta mientras aceleras o retrocedes. El nivel aparece en la barra de acción mientras conduces.
+- **Bicicleta:** no lleva combustible: pedalear gasta hambre, más o menos la mitad que correr. Sin comida suficiente para correr (6 puntos o menos) no avanza.
 - **Color:** clic derecho con cualquier tinte.
-- **Baúl / alforja:** shift + clic derecho sobre el vehículo (36 espacios en el Yipao y en la chalupa, 18 en el Twingo y en el motocarro, 54 en el platón del motocarguero y en el capacete de la chiva, y 9 en la moto).
+- **Baúl / alforja:** shift + clic derecho sobre el vehículo (36 espacios en el Yipao y en la chalupa, 18 en el Twingo y en el motocarro, 54 en el platón del motocarguero y en el capacete de la chiva, 27 en el taxi y en el autobús, y 9 en la moto y en la cesta de la bicicleta).
 - **Mejoras:** clic derecho con una mejora en la mano (ver [Mejoras](#mejoras)).
 - **Romperlo:** golpéalo como a un bote. Suelta el ítem con su color, su nombre y sus mejoras, y lo que haya en el baúl.
 
@@ -27,9 +29,9 @@ mod en cliente y servidor.
 | A / D | Girar |
 | Espacio | Freno de mano: frena y, en curva, derrapa |
 | H | Bocina (se puede cambiar en Controles → Garage) |
-| R | Radio en Yipao, Twingo, Chiva y Chalupa: enciende, cambia entre tus canciones de `config/garage/radio/` (hasta 127 `.ogg`) y apaga al terminar la lista; **mantener `R`** (0,75 s) la apaga al instante (se puede cambiar en Controles → Garage) |
+| R | Radio en Yipao, Twingo, Taxi, Chiva, Autobús y Chalupa: enciende, cambia entre tus canciones de `config/garage/radio/` (hasta 127 `.ogg`) y apaga al terminar la lista; **mantener `R`** (0,75 s) la apaga al instante (se puede cambiar en Controles → Garage) |
 
-- Velocidad máxima hacia adelante de unos 49 km/h en el Yipao (14 km/h en reversa), 68 km/h en la moto Enduro, 52 km/h en el motocarro, 47 km/h en el motocarguero, 40 km/h en la chiva, 58 km/h en el Renault Twingo (16 km/h en reversa) y 61 km/h en la Chalupa sobre el agua (14 km/h en reversa). Los vehículos terrestres suben bloques completos sin saltar.
+- Velocidad máxima hacia adelante de unos 49 km/h en el Yipao (14 km/h en reversa), 68 km/h en la moto Enduro, 52 km/h en el motocarro, 47 km/h en el motocarguero, 40 km/h en la chiva, 58 km/h en el Renault Twingo (16 km/h en reversa), 61 km/h en la Chalupa sobre el agua (14 km/h en reversa), 58 km/h en el Taxi, 45 km/h en el Autobús y 32 km/h en la Bicicleta. Los vehículos terrestres suben bloques completos sin saltar.
 - La dirección depende de la velocidad: a baja velocidad gira cerrado (radio de unos 2.5 bloques) y a alta se endurece.
   En reversa el giro se invierte, como en un carro real.
 - En el agua los vehículos terrestres se hunden despacio y no tienen tracción; la Chalupa flota y navega exclusivamente en el agua (si se vara en tierra frena en seco). El vehículo amortigua las caídas: los pasajeros no reciben daño.
@@ -42,8 +44,8 @@ Cada vehículo admite una de cada tipo. No se desmontan: van con el vehículo al
 
 | Mejora | Qué hace | No le sirve a |
 |---|---|---|
-| Motor reforzado (`motor_reforzado`) | 20 % más de velocidad máxima y 35 % más de aceleración | |
-| Tanque grande (`tanque_grande`) | El doble de combustible (20 min) | |
+| Motor reforzado (`motor_reforzado`) | 20 % más de velocidad máxima y 35 % más de aceleración | Bicicleta |
+| Tanque grande (`tanque_grande`) | El doble de combustible (20 min) | Bicicleta |
 | Baúl ampliado (`baul_ampliado`) | 18 espacios más, hasta 54 | Motocarguero y chiva, que ya tienen 54 |
 | Llantas de taco (`llantas_taco`) | Frena con un 60 % más de fuerza, derrapa menos y gira más cerrado a velocidad alta | Chalupa |
 
@@ -58,6 +60,9 @@ Cada vehículo admite una de cada tipo. No se desmontan: van con el vehículo al
 | Chiva | `PGP` / `BFB` / `CKC` con tablones de madera (`P`), panel de vidrio (`G`), bloques de hierro (`B`), horno (`F`), cofres (`C`) y lana negra (`K`) |
 | Renault Twingo | `GGG` / `IFI` / `KCK` con panel de vidrio (`G`), lingotes de hierro (`I`), horno (`F`), lana negra (`K`) y cofre (`C`) |
 | Chalupa | `PCP` / `GFG` / `IBI` con tablones de madera (`P`), cofre (`C`), panel de vidrio (`G`), horno (`F`), lingotes (`I`) y cualquier bote vanilla (`B`) |
+| Taxi | `YLY` / `IFI` / `KCK` con tinte amarillo (`Y`), lámpara de redstone (`L`), lingotes de hierro (`I`), horno (`F`), lana negra (`K`) y cofre (`C`) |
+| Autobús urbano | `GGG` / `BFB` / `KCK` con panel de vidrio (`G`), bloques de hierro (`B`), horno (`F`), lana negra (`K`) y cofre (`C`) |
+| Bicicleta | `L S` / `III` / `K K` con cuero (`L`), palo (`S`), lingotes de hierro (`I`) y lana negra (`K`) |
 | Motor reforzado | `IRI` / `BFB` / `IDI` con bloques de hierro (`I`), bloque de redstone (`R`), varas de blaze (`B`), alto horno (`F`) y diamante (`D`) |
 | Tanque grande | `III` / `BCB` / `III` con lingotes de hierro (`I`), cubos (`B`) y bloque de cobre (`C`) |
 | Baúl ampliado | `LCL` / `CIC` / `LCL` con cuero (`L`), cofres (`C`) y bloque de hierro (`I`) |
@@ -76,8 +81,9 @@ archivo se reescribe. Hay que reiniciar el juego (o el servidor) para aplicar ca
   valores por defecto sin tocarlo.
 - Es una config **de servidor**: en multijugador manda la del servidor. Al conectarse, el servidor envía a cada cliente
   el manejo de todos los vehículos, que reemplaza al suyo mientras dure la conexión. La moto, el motocarro, el
-  motocarguero, la chiva, el Twingo y la chalupa usan perfiles fijos del mod (`ENDURO`, `MOTOCARRO`, `MOTOCARGUERO`,
-  `CHIVA`, `TWINGO` y `CHALUPA`) y no leen `tuning`.
+  motocarguero, la chiva, el Twingo, la chalupa, el taxi, el autobús y la bicicleta usan perfiles fijos del mod
+  (`ENDURO`, `MOTOCARRO`, `MOTOCARGUERO`, `CHIVA`, `TWINGO`, `CHALUPA`, `BUSETA` y `BICICLETA`; el taxi comparte el
+  del Twingo) y no leen `tuning`.
 
 Las velocidades van en bloques/tick (1 b/t = 72 km/h) y los factores son lo que se conserva por tick
 (1 = no frena, 0 = frena en seco).
@@ -151,7 +157,7 @@ movimiento observado, así que se ven igual para todos sin paquetes extra.
 | `upgrade/ModUpgrades`, `UpgradeItem` | Registro de los ítems de mejora y del componente `garage:upgrades`, que las guarda en el ítem del vehículo |
 | `physics/VehiclePhysics` | Funciones puras del manejo: velocidad, volante, giro tipo bicicleta y derrape |
 | `physics/VehicleMath` | Funciones puras de la entidad: rumbo, giro directo, salida, empuje, rodado, dirección visual y combustible |
-| `physics/VehicleTuning`, `VehicleInput` | Parámetros de un vehículo (`WILLYS`, `ENDURO`, `MOTOCARRO`, `MOTOCARGUERO`, `CHIVA`, `TWINGO`, `CHALUPA`) con sus límites, y entrada inmutable del conductor |
+| `physics/VehicleTuning`, `VehicleInput` | Parámetros de un vehículo (`WILLYS`, `ENDURO`, `MOTOCARRO`, `MOTOCARGUERO`, `CHIVA`, `TWINGO`, `CHALUPA`, `BUSETA`, `BICICLETA`) con sus límites, y entrada inmutable del conductor |
 | `physics/VehicleAnimation` | Estado de animación visual (rodado, dirección, inclinación y suspensión), solo en el cliente |
 | `physics/EngineMix` | Funciones puras del sonido del motor: volumen y tono de cada bucle según la velocidad |
 | `physics/Suspension` | Resortes del cabeceo, el balanceo y el rebote (solo visual) |
@@ -168,6 +174,9 @@ movimiento observado, así que se ven igual para todos sin paquetes extra.
 | `client/ChivaModels` | Modelo de la chiva en dos capas (~8 bloques de largo): capó, guardabarros y faldones teñibles, parrilla, parabrisas transparente, 4 bancas, decoración típica, techo azul, capacete de madera, escalera trasera y 4 llantas |
 | `client/TwingoModels` | Modelo del Renault Twingo en dos capas (escala `0.625x`): carrocería monovolumen teñible, bómperes bitono con exploradoras, faros ojo de rana, placas `twingo`, calcomanía floral, interior con velocímetro central, volante giratorio y 4 rines de 5 radios |
 | `client/ChalupaModels` | Modelo de la Chalupa fluvial en dos capas (escala `0.625x`): casco en V teñible, quilla azul marino, franja roja y blanca, techo rojiblanco con parrilla, carga colombiana y bicicleta, matrícula `RN° 10320643`, 6 asientos de franjas rojiazules, bandera ondeante y motor fuera de borda `YAMAHA` giratorio con hélice activa |
+| `client/TaxiModels` | El Twingo con el letrero `TAXI` en el techo; comparte chasis y piezas con `TwingoModels` |
+| `client/BusetaModels` | Modelo del autobús urbano en dos capas (escala `1.40x`): carrocería teñible, ventanas translúcidas, letrero de ruta, puerta, barras amarillas y 11 asientos |
+| `client/BicicletaModels` | Modelo de la bicicleta en dos capas (escala `0.60x`): cuadro teñible de tubos, cesta, manillar que gira, bielas que ruedan y parrilla |
 | `client/EngineSound`, `client/RadioSound` | Los dos bucles del motor (ralentí y marcha), que siguen al vehículo, y radio espacial 3D |
 
 Para agregar otro vehículo:
@@ -183,6 +192,9 @@ Para agregar otro vehículo:
 No hace falta tocar `VehiclePhysics`, `MotorVehicleEntity`, `ModVehicles` ni `GarageClient`. `ClientVehicles` falla al
 arrancar si falta la entrada de algún vehículo.
 
+Las texturas y los iconos del taxi, el autobús y la bicicleta salen de `python3 tools/build_city_vehicles.py`. Un vehículo
+sin motor lleva `.motorized(false)`.
+
 Para agregar una mejora: una entrada **al final** de `VehicleUpgrade` (el orden es el bit que se sincroniza), su efecto en `UpgradeSet`, su icono y receta en `tools/build_upgrades.py` y sus textos en `lang/`.
 
 Reglas del modelo: las piezas solo se tocan, nunca se solapan con caras en el mismo plano (si no, parpadean). Todo lo
@@ -190,6 +202,7 @@ que no son ruedas cuelga de `chassis`, para que la suspensión mueva la carrocer
 
 ### Sonidos
 
+El rodar y el timbre de la bicicleta están sintetizados con `ffmpeg`.
 Los motores y las bocinas se generaron con IA (Stable Audio 3 Small SFX, mediante SFX Forge); no son grabaciones. Después
 se recortaron y nivelaron, y los motores se cerraron en bucle.
 

@@ -11,6 +11,7 @@ import io.github.alexf6.garage.upgrade.ModUpgrades;
 import io.github.alexf6.garage.upgrade.UpgradeItem;
 import io.github.alexf6.garage.upgrade.UpgradeSet;
 import io.github.alexf6.garage.upgrade.VehicleUpgrade;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -19,6 +20,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -34,6 +36,9 @@ import net.minecraft.world.entity.InterpolationHandler;
 import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
@@ -50,8 +55,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Vehículo motorizado: una sola clase para todos los vehículos del mod (el Jeep, la moto, el motocarro y el
- * motocarguero); lo que cambia de uno a otro lo dicta su {@link VehicleSpec}. Sigue el patrón del bote vanilla: el
+ * Vehículo motorizado: una sola clase para todos los vehículos del mod, del Yipao a la bicicleta; lo que cambia de uno a otro lo dicta su {@link VehicleSpec}. Sigue el patrón del bote vanilla: el
  * cliente del conductor calcula la física y el servidor recibe la posición; el combustible y el color viven en el
  * servidor y se sincronizan.
  */
@@ -65,6 +69,8 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
     private static final double WATERCRAFT_DRAFT = 0.18; // bloques sumergidos en reposo sobre el agua
     private static final int INTERPOLATION_STEPS = 3;
     private static final int PARKED_DRIVE_INTERVAL = 10; // ticks entre comprobaciones de un vehículo aparcado
+    private static final float PEDAL_EXHAUSTION = 0.015F; // por tick; correr gasta 0,028
+    private static final Identifier CAMERA_MODIFIER = Identifier.fromNamespaceAndPath(GarageMod.MOD_ID, "long_vehicle");
     private static final double PARKED_MOTION_SQR = 1.0e-6; // (bloques/tick)²
 
     private static final EntityDataAccessor<Integer> DATA_FUEL =
@@ -268,7 +274,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         double cos = Math.cos(yawRad);
         double forward = -motion.x * sin + motion.z * cos;
         double lateral = motion.x * cos + motion.z * sin;
-        forward = VehiclePhysics.nextSpeed(forward, input, getFuel() > 0, onGround, inWater, watercraft, tuning);
+        forward = VehiclePhysics.nextSpeed(forward, input, hasPower(), onGround, inWater, watercraft, tuning);
         lateral = VehiclePhysics.nextLateral(lateral, input, onGround, inWater, watercraft, tuning);
 
         double buoyVy = watercraft ? VehicleMath.buoyancyVy(motion.y, waterY, getY(), WATERCRAFT_DRAFT) : Double.NaN;
@@ -328,12 +334,21 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
     }
 
     public boolean isEngineRunning() {
-        return getControllingPassenger() != null && getFuel() > 0;
+        return getControllingPassenger() != null && hasPower();
+    }
+
+    /** Si puede acelerar: le queda combustible, o no lo necesita. */
+    private boolean hasPower() {
+        return !spec.motorized() || getFuel() > 0;
     }
 
     private void serverTick(ServerLevel level, LivingEntity driver) {
         runOverPusher.tick(level, this, driver);
-        tickFuel(driver);
+        if (spec.motorized()) {
+            tickFuel(driver);
+        } else {
+            tickPedals(driver);
+        }
     }
 
     /** Gasta combustible mientras el conductor acelera o retrocede y le muestra el nivel. */
@@ -356,6 +371,13 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
             lastFuelPercent = percent;
             player.sendSystemMessage(Component.translatable("message.garage.fuel", percent), true);
         }
+    }
+
+    /** Pedalear cansa, pero menos que correr la misma distancia. */
+    private static void tickPedals(LivingEntity driver) {
+        if (!(driver instanceof ServerPlayer player)) return;
+        Input keys = player.getLastClientInput();
+        if (keys.forward() || keys.backward()) player.causeFoodExhaustion(PEDAL_EXHAUSTION);
     }
 
     @Override
@@ -473,7 +495,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
 
         if (held.getItem() instanceof UpgradeItem item) return install(item.upgrade(), held, player);
 
-        if (held.is(ItemTags.FURNACE_MINECART_FUEL)) {
+        if (spec.motorized() && held.is(ItemTags.FURNACE_MINECART_FUEL)) {
             // El tope del tanque es de la config del servidor: el cliente no lo adivina, solo balancea el brazo
             if (level().isClientSide()) return InteractionResult.SUCCESS;
             if (getFuel() >= maxFuel()) return InteractionResult.PASS;
@@ -509,7 +531,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         }
         Component name = held.getItemName();
         String problem = getUpgrades().has(upgrade) ? "repeated"
-                : !upgrade.fits(spec.containerRows(), spec.watercraft()) ? "useless" : null;
+                : !upgrade.fits(spec.containerRows(), spec.watercraft(), spec.motorized()) ? "useless" : null;
         if (problem != null) {
             serverPlayer.sendSystemMessage(Component.translatable("message.garage.upgrade." + problem, name), true);
             return InteractionResult.FAIL;
@@ -521,7 +543,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY(0.5), getZ(), 16,
                 getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.0);
         GarageAchievements.award(serverPlayer, "upgrade");
-        if (getUpgrades().isComplete(spec.containerRows(), spec.watercraft())) {
+        if (getUpgrades().isComplete(spec.containerRows(), spec.watercraft(), spec.motorized())) {
             GarageAchievements.award(serverPlayer, "fully_upgraded");
         }
         return InteractionResult.SUCCESS;
@@ -537,6 +559,31 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
     @Override
     public LivingEntity getControllingPassenger() {
         return getFirstPassenger() instanceof Player player ? player : null;
+    }
+
+    @Override
+    protected void addPassenger(Entity passenger) {
+        super.addPassenger(passenger);
+        if (passenger instanceof ServerPlayer player) moveCameraBack(player);
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        if (passenger instanceof ServerPlayer player) {
+            AttributeInstance camera = player.getAttribute(Attributes.CAMERA_DISTANCE);
+            if (camera != null) camera.removeModifier(CAMERA_MODIFIER);
+        }
+    }
+
+    /** Aleja la cámara exterior en los vehículos largos; el modificador es transitorio y no se guarda con el jugador. */
+    private void moveCameraBack(ServerPlayer player) {
+        List<Vec3> seats = spec().seats();
+        double extra = VehicleMath.extraCameraDistance(seats.getFirst().z, seats.getLast().z);
+        AttributeInstance camera = player.getAttribute(Attributes.CAMERA_DISTANCE);
+        if (extra <= 0 || camera == null) return;
+        camera.addOrUpdateTransientModifier(
+                new AttributeModifier(CAMERA_MODIFIER, extra, AttributeModifier.Operation.ADD_VALUE));
     }
 
     @Override

@@ -30,7 +30,9 @@
               "garage:motocarguero",
               "garage:chiva",
               "garage:twingo",
-              "garage:chalupa"
+              "garage:chalupa",
+              "garage:taxi",
+              "garage:buseta"
             ]
           }
         }

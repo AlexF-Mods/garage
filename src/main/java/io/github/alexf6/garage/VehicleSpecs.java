@@ -127,8 +127,64 @@ public final class VehicleSpecs {
             .tuning(() -> VehicleTuning.CHALUPA)
             .build();
 
+    /** Servicio público: el Twingo de la ciudad, pintado de amarillo y con más baúl para las maletas. */
+    public static final VehicleSpec TAXI = VehicleSpec.builder("taxi")
+            .size(2.0F, 1.75F)
+            .seats(new Vec3(0.40, 0.37, 0.25), new Vec3(-0.40, 0.37, 0.25),
+                    new Vec3(0.40, 0.37, -0.53), new Vec3(-0.40, 0.37, -0.53))
+            .color(0xF5C21B) // amarillo de servicio público
+            .chestRows(3)
+            .wheelRadius(0.3125F)
+            .headTurnLimit(105.0F)
+            .directTurnRate(1.5F)
+            .engine(ModSounds.TWINGO.idle(), ModSounds.TWINGO.drive(), 0.9F, 1.3F)
+            .hasRadio(true)
+            .impactMultiplier(0.95F)
+            .horn(14, ModSounds.TWINGO.horn(), 1.35F, 1.12F)
+            .tuning(() -> VehicleTuning.TWINGO)
+            .build();
+
+    public static final VehicleSpec BUSETA = VehicleSpec.builder("buseta")
+            .size(3.4F, 3.3F)
+            // El conductor va dentro de la caja de colisión aunque el morro quede delante; detrás, 5 filas de 2
+            .seats(new Vec3(0.70, 1.14, 1.75),
+                    new Vec3(0.70, 1.14, 0.70), new Vec3(-0.70, 1.14, 0.70),
+                    new Vec3(0.70, 1.14, -0.26), new Vec3(-0.70, 1.14, -0.26),
+                    new Vec3(0.70, 1.14, -1.22), new Vec3(-0.70, 1.14, -1.22),
+                    new Vec3(0.70, 1.14, -2.19), new Vec3(-0.70, 1.14, -2.19),
+                    new Vec3(0.70, 1.14, -3.15), new Vec3(-0.70, 1.14, -3.15))
+            .color(0x1E8E5A) // verde de ruta urbana
+            .chestRows(3)
+            .wheelRadius(0.525F) // 6 px a escala 1.40x
+            .headTurnLimit(105.0F)
+            .directTurnRate(0.9F)
+            .engine(ModSounds.CHIVA.idle(), ModSounds.CHIVA.drive(), 0.85F, 1.15F)
+            .hasRadio(true)
+            .impactMultiplier(1.55F)
+            .horn(22, ModSounds.TWINGO.horn(), 1.5F, 0.72F, 0.9F)
+            .tuning(() -> VehicleTuning.BUSETA)
+            .build();
+
+    public static final VehicleSpec BICICLETA = VehicleSpec.builder("bicicleta")
+            .size(0.75F, 1.15F)
+            .seats(new Vec3(0.0, 0.94, -0.20))
+            .color(0xD8322F) // rojo de escarabajo
+            .chestRows(1) // canasta de 9 casillas
+            .wheelRadius(0.3375F) // 9 px a escala 0.60x
+            .headTurnLimit(85.0F)
+            .directTurnRate(3.2F)
+            .engine(ModSounds.BICYCLE_ROLL, ModSounds.BICYCLE_ROLL, 0.7F, 1.3F)
+            .leanPerSteer(0.42F)
+            .mobsCanBoard(false)
+            .motorized(false)
+            .impactMultiplier(0.25F)
+            .horn(8, ModSounds.BICYCLE_BELL, 0.9F, 1.0F)
+            .tuning(() -> VehicleTuning.BICICLETA)
+            .build();
+
     /** En el orden en que se registran y aparecen en la pestaña creativa. */
-    public static final List<VehicleSpec> ALL = List.of(CAR, MOTORCYCLE, MOTOCARRO, MOTOCARGUERO, CHIVA, TWINGO, CHALUPA);
+    public static final List<VehicleSpec> ALL = List.of(CAR, MOTORCYCLE, MOTOCARRO, MOTOCARGUERO, CHIVA, TWINGO, CHALUPA,
+            TAXI, BUSETA, BICICLETA);
 
     private VehicleSpecs() {}
 }

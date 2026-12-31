@@ -42,7 +42,7 @@ class VehicleSpecTest {
                                     float wheel, float head, float idle, float top, float lean) {
         return new VehicleSpec(id, width, 1.0F, seats, color, rows, wheel, head, 1.0F,
                 new VehicleSpec.Engine(SOUND, SOUND, idle, top), lean, HORN,
-                () -> VehicleTuning.WILLYS, true, false, false, 1.0F);
+                () -> VehicleTuning.WILLYS, true, false, false, 1.0F, true);
     }
 
     private static VehicleSpec valid() {
@@ -162,7 +162,7 @@ class VehicleSpecTest {
         VehicleSpec spec = complete().leanPerSteer(0.4F).build();
         assertEquals(new VehicleSpec("bike", 1.0F, 1.2F, List.of(new Vec3(0, 0.6, 0)), 0xFF0000, 1, 0.3F, 90.0F,
                 1.0F, new VehicleSpec.Engine(SOUND, DRIVE, 0.5F, 1.5F), 0.4F, new VehicleSpec.Horn(10, SOUND, 1.0F, List.of(1.0F, 1.2F)), TUNING, true,
-                false, false, 1.0F), spec);
+                false, false, 1.0F, true), spec);
     }
 
     @Test

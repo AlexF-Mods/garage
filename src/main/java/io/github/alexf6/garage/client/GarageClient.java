@@ -159,6 +159,7 @@ public class GarageClient implements ClientModInitializer {
         ClientEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof MotorVehicleEntity vehicle) {
                 for (EngineSound.Loop loop : EngineSound.Loop.values()) {
+                    if (loop == EngineSound.Loop.IDLE && !vehicle.spec().motorized()) continue; // parada no suena
                     Minecraft.getInstance().getSoundManager().play(new EngineSound(vehicle, loop));
                 }
                 if (vehicle.spec().hasRadio()) {

@@ -6,6 +6,9 @@ Todos los cambios notables de este mod se documentan aquí. El formato sigue
 ## [Unreleased]
 
 ### Added
+- **Taxi** (`taxi`): 4 asientos, 27 espacios, amarillo y con letrero en el techo; se maneja como el Twingo.
+- **Autobús urbano** (`buseta`): 11 asientos, 27 espacios, ventanas translúcidas, letrero de ruta y unos 45 km/h.
+- **Bicicleta** (`bicicleta`): 1 asiento y cesta de 9 espacios. No gasta combustible sino hambre, se inclina en las curvas, tiene timbre y su propio logro. El motor reforzado y el tanque grande no le sirven.
 - Motor y bocina propios para cada tipo de vehículo (Yipao, moto, tres ruedas, chiva, Twingo y chalupa), en vez del minecart y los bloques musicales de Minecraft. El motor pasa del ralentí a la marcha según la velocidad (`EngineMix`) y la bocina tiene subtítulo. Cliente y servidor deben ser de la misma versión.
 - Mejoras de vehículo: motor reforzado, tanque grande, baúl ampliado y llantas de taco. Se montan con clic derecho, se conservan al romper el vehículo y tienen receta y dos logros. Cliente y servidor deben ser de la misma versión.
 - Siete logros en una pestaña propia.
@@ -15,6 +18,8 @@ Todos los cambios notables de este mod se documentan aquí. El formato sigue
 - Radio local: las canciones se leen de `config/garage/radio/` (hasta 127 `.ogg`, orden alfabético, releídas en segundo plano al pulsar `R`) y la barra de acción muestra el nombre del archivo, calculado en el cliente con el estado sincronizado; sin archivos avisa con `message.garage.radio.empty`. El sonido se construye por código (`RadioSound.getOrResolve`), así que se eliminan `sounds.json`, `GarageSounds` y las ranuras `track_1..3.ogg` (eventos `garage:chiva_radio_*`, aún sin publicar). `RadioPayload` ahora solo lleva el conteo de canciones (acotado a `0..127` en el servidor): cliente y servidor deben ser de la misma versión. La pista que ya no existe en la carpeta de un jugador no suena (no da la vuelta). El aviso de combustible se pausa 3 s tras pulsar `R`. Lógica pura en `RadioTracks` con tests.
 
 ### Fixed
+- Quien viaja en la punta de un vehículo largo (chiva o autobús) ya no se asfixia al arrimarse a una pared.
+- La cámara exterior se aleja en los vehículos largos; antes quedaba dentro del techo de la chiva.
 - El pasajero de la moto ya ve el camino: su puesto va más atrás y más alto, sobre un sillín trasero elevado; antes la espalda del conductor le tapaba toda la pantalla.
 
 ### Changed

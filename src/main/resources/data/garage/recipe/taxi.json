@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": [
+		"YLY",
+		"IFI",
+		"KCK"
+	],
+	"key": {
+		"Y": "minecraft:yellow_dye",
+		"L": "minecraft:redstone_lamp",
+		"I": "minecraft:iron_ingot",
+		"F": "minecraft:furnace",
+		"K": "minecraft:black_wool",
+		"C": "minecraft:chest"
+	},
+	"result": {
+		"id": "garage:taxi",
+		"count": 1
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "garage:item/buseta",
+		"tints": [
+			{
+				"type": "minecraft:dye",
+				"default": -14774694
+			},
+			{
+				"type": "minecraft:constant",
+				"value": -1
+			}
+		]
+	}
+}

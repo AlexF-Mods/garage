@@ -143,7 +143,8 @@ class VehicleResourcesTest {
 
     @Test
     void cadaLogroTieneTextosYElDeSubirseATodosLosIncluye() throws Exception {
-        for (String name : new String[] {"root", "first_ride", "refuel", "paint", "upgrade", "fully_upgraded", "ride_chiva", "ride_chalupa", "ride_all"}) {
+        for (String name : new String[] {"root", "first_ride", "refuel", "paint", "upgrade", "fully_upgraded", "ride_chiva", "ride_chalupa", "ride_bicicleta",
+                "ride_all"}) {
             JsonObject strings = json("assets/garage/lang/en_us.json");
             assertExists("data/garage/advancement/" + name + ".json");
             assertTrue(strings.has("advancements.garage." + name + ".title"), name);

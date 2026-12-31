@@ -111,6 +111,30 @@ public record VehicleTuning(
             0.34, 0.88, 1.50  // grip, driftGrip, driftYawBoost
     );
 
+    /** Buseta urbana: pesada y larga (~45 km/h, 0.62 b/t), más ágil que la chiva para doblar en las esquinas. */
+    public static final VehicleTuning BUSETA = new VehicleTuning(
+            0.62, 0.16,  // maxSpeed, maxReverse
+            0.024, 0.015,  // accel, reverseAccel
+            0.042, 0.034,  // brake, handbrake
+            0.985, 0.995, 0.85,  // rollingFriction, airDrag, waterDrag
+            2.60,  // wheelBase
+            0.66, 0.18,  // maxSteerLow, maxSteerHigh
+            0.10,  // steerRate
+            0.24, 0.90, 1.35  // grip, driftGrip, driftYawBoost
+    );
+
+    /** Bicicleta: sin motor (~32 km/h, 0.44 b/t), arranca suave y gira en muy poco espacio. */
+    public static final VehicleTuning BICICLETA = new VehicleTuning(
+            0.44, 0.08,  // maxSpeed, maxReverse
+            0.024, 0.012,  // accel, reverseAccel
+            0.045, 0.040,  // brake, handbrake
+            0.990, 0.994, 0.65,  // rollingFriction, airDrag, waterDrag
+            1.10,  // wheelBase
+            0.80, 0.40,  // maxSteerLow, maxSteerHigh
+            0.26,  // steerRate
+            0.14, 0.86, 1.6  // grip, driftGrip, driftYawBoost
+    );
+
     /** Número de parámetros de {@link #toArray()}. */
     public static final int FIELD_COUNT = 16;
 

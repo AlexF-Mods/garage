@@ -1,0 +1,36 @@
+{
+	"parent": "garage:first_ride",
+	"display": {
+		"icon": {
+			"id": "garage:bicicleta"
+		},
+		"title": {
+			"translate": "advancements.garage.ride_bicicleta.title"
+		},
+		"description": {
+			"translate": "advancements.garage.ride_bicicleta.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"c": {
+			"trigger": "minecraft:started_riding",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:vehicle": {
+							"minecraft:entity_type": "garage:bicicleta"
+						}
+					}
+				}
+			}
+		}
+	},
+	"requirements": [
+		[
+			"c"
+		]
+	]
+}

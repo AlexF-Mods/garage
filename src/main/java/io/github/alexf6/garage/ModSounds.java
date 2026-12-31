@@ -27,6 +27,10 @@ public final class ModSounds {
     public static final Voice TWINGO = voice("twingo");
     public static final Voice CHALUPA = voice("chalupa");
 
+    /** La bicicleta no tiene motor: solo el piñón al rodar y el timbre. */
+    public static final SoundEvent BICYCLE_ROLL = event("engine.bicycle.roll");
+    public static final SoundEvent BICYCLE_BELL = event("horn.bicycle");
+
     private ModSounds() {}
 
     private static Voice voice(String name) {

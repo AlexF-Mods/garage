@@ -126,5 +126,16 @@ public final class VehicleMath {
         return currentTrack > trackCount ? 1 : currentTrack + 1;
     }
 
+    private static final double CAMERA_FREE_SPAN = 2.0;
+
+    /**
+     * Bloques de más a los que va la cámara exterior: tantos como haya del puesto del conductor ({@code driverZ}) al
+     * último ({@code lastZ}), con el frente en +Z. Hasta 2 bloques la distancia normal ya libra el vehículo. O(1).
+     */
+    public static double extraCameraDistance(double driverZ, double lastZ) {
+        double span = driverZ - lastZ;
+        return span > CAMERA_FREE_SPAN ? span : 0.0;
+    }
+
     private VehicleMath() {}
 }

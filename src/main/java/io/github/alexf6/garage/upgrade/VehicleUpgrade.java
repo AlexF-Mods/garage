@@ -29,10 +29,11 @@ public enum VehicleUpgrade {
      *
      * @param baseRows   filas de baúl que trae de fábrica
      * @param watercraft si es una embarcación, que no lleva llantas
+     * @param motorized  si lleva motor y tanque
      */
-    public boolean fits(int baseRows, boolean watercraft) {
+    public boolean fits(int baseRows, boolean watercraft, boolean motorized) {
         return switch (this) {
-            case MOTOR_REFORZADO, TANQUE_GRANDE -> true;
+            case MOTOR_REFORZADO, TANQUE_GRANDE -> motorized;
             case BAUL_AMPLIADO -> baseRows < UpgradeSet.MAX_ROWS;
             case LLANTAS_TACO -> !watercraft;
         };

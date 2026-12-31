@@ -6,6 +6,7 @@ import io.github.alexf6.garage.network.RadioPayload;
 import io.github.alexf6.garage.network.TuningSyncPayload;
 import io.github.alexf6.garage.upgrade.ModUpgrades;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -14,6 +15,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageTypes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,6 +37,10 @@ public class GarageMod implements ModInitializer {
                 ServerPlayNetworking.send(handler.getPlayer(), TuningSyncPayload.of(VehicleSpecs.ALL));
             }
         });
+        // La chiva y la buseta son más largas que su caja de colisión: al arrimarse a una pared, quien va en la punta
+        // queda dentro del bloque y no debe asfixiarse
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
+                !(source.is(DamageTypes.IN_WALL) && entity.getVehicle() instanceof MotorVehicleEntity));
         registerDriverAction(HornPayload.TYPE, HornPayload.CODEC, (vehicle, player, payload) -> vehicle.honk(player));
         registerDriverAction(RadioPayload.TYPE, RadioPayload.CODEC,
                 (vehicle, player, payload) -> vehicle.toggleRadio(player, payload.trackCount()));

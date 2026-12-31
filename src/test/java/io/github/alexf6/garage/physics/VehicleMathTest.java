@@ -144,4 +144,12 @@ class VehicleMathTest {
         assertTrue(VehicleMath.buoyancyVy(0.0, 63.0, 61.5, 0.18) > 0.0, "sumergida sube hacia la superficie");
         assertTrue(VehicleMath.buoyancyVy(-0.4, 63.0, 62.82, 0.18) > -0.4, "amortigua la caída al entrar al agua");
     }
+
+    @Test
+    void laCamaraSoloSeAlejaEnLosVehiculosLargos() {
+        assertEquals(0.0, VehicleMath.extraCameraDistance(0.25, -0.53), EPS);
+        assertEquals(0.0, VehicleMath.extraCameraDistance(1.0, -1.0), EPS);
+        assertEquals(4.9, VehicleMath.extraCameraDistance(1.75, -3.15), EPS);
+        assertEquals(0.0, VehicleMath.extraCameraDistance(-1.0, 3.0), EPS);
+    }
 }

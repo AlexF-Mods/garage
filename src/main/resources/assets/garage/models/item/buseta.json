@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "garage:item/buseta",
+		"layer1": "garage:item/buseta_trim"
+	}
+}

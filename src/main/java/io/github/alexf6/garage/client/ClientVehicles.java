@@ -34,7 +34,10 @@ final class ClientVehicles {
             entry(VehicleSpecs.MOTOCARGUERO, 0.8F, MotocargueroModels.MODEL_SCALE, MotocargueroModels.DEF),
             entry(VehicleSpecs.CHIVA, 1.8F, ChivaModels.MODEL_SCALE, ChivaModels.DEF),
             entry(VehicleSpecs.TWINGO, 0.85F, TwingoModels.MODEL_SCALE, TwingoModels.DEF),
-            entry(VehicleSpecs.CHALUPA, 1.1F, ChalupaModels.MODEL_SCALE, ChalupaModels.DEF));
+            entry(VehicleSpecs.CHALUPA, 1.1F, ChalupaModels.MODEL_SCALE, ChalupaModels.DEF),
+            entry(VehicleSpecs.TAXI, 0.85F, TaxiModels.MODEL_SCALE, TaxiModels.DEF),
+            entry(VehicleSpecs.BUSETA, 1.7F, BusetaModels.MODEL_SCALE, BusetaModels.DEF),
+            entry(VehicleSpecs.BICICLETA, 0.4F, BicicletaModels.MODEL_SCALE, BicicletaModels.DEF));
 
     /** La textura de entidad es {@code textures/entity/<id>.png}: sale del id del spec, no se repite a mano. */
     private static Map.Entry<String, Model> entry(VehicleSpec spec, float shadowRadius, float scale, ModelDef def) {

@@ -31,6 +31,7 @@ import net.minecraft.world.phys.Vec3;
  * @param hasRadio         si el vehículo incorpora radio de música
  * @param watercraft       si flota y se propulsa en el agua en lugar de en tierra
  * @param impactMultiplier factor de masa/peso en atropellos ({@code > 0}, por defecto {@code 1.0})
+ * @param motorized        si gasta combustible; {@code false} = se pedalea y lo que gasta es el hambre del conductor
  */
 public record VehicleSpec(
         String id,
@@ -49,7 +50,8 @@ public record VehicleSpec(
         boolean mobsCanBoard,
         boolean hasRadio,
         boolean watercraft,
-        float impactMultiplier) {
+        float impactMultiplier,
+        boolean motorized) {
 
     public static final int MAX_CONTAINER_ROWS = 6;
 
@@ -141,6 +143,7 @@ public record VehicleSpec(
         private boolean hasRadio = false;
         private boolean watercraft = false;
         private float impactMultiplier = 1.0F;
+        private boolean motorized = true;
 
         private Builder(String id) {
             this.id = id;
@@ -231,6 +234,12 @@ public record VehicleSpec(
             return this;
         }
 
+        /** Si lleva motor y gasta combustible; por defecto sí. */
+        public Builder motorized(boolean motorized) {
+            this.motorized = motorized;
+            return this;
+        }
+
         public Builder tuning(Supplier<VehicleTuning> tuning) {
             this.tuning = tuning;
             return this;
@@ -240,7 +249,7 @@ public record VehicleSpec(
         public VehicleSpec build() {
             return new VehicleSpec(id, width, height, seats, defaultColor, containerRows, wheelRadius,
                     headTurnLimit, directTurnRate, engine, leanPerSteer, horn, tuning, mobsCanBoard,
-                    hasRadio, watercraft, impactMultiplier);
+                    hasRadio, watercraft, impactMultiplier, motorized);
         }
     }
 }

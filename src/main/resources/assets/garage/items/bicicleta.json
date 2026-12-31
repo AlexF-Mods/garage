@@ -1,0 +1,16 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "garage:item/bicicleta",
+		"tints": [
+			{
+				"type": "minecraft:dye",
+				"default": -2608593
+			},
+			{
+				"type": "minecraft:constant",
+				"value": -1
+			}
+		]
+	}
+}

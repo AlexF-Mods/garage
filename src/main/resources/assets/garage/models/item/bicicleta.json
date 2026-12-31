@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "garage:item/bicicleta",
+		"layer1": "garage:item/bicicleta_trim"
+	}
+}

@@ -67,9 +67,9 @@ public record UpgradeSet(int mask) {
     }
 
     /** Si ya lleva todas las que le sirven a un vehículo así (ver {@link VehicleUpgrade#fits}). */
-    public boolean isComplete(int baseRows, boolean watercraft) {
+    public boolean isComplete(int baseRows, boolean watercraft, boolean motorized) {
         for (VehicleUpgrade upgrade : VehicleUpgrade.values()) {
-            if (!has(upgrade) && upgrade.fits(baseRows, watercraft)) return false;
+            if (!has(upgrade) && upgrade.fits(baseRows, watercraft, motorized)) return false;
         }
         return true;
     }

@@ -110,6 +110,48 @@
           }
         }
       }
+    },
+    "taxi": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:taxi"
+            }
+          }
+        }
+      }
+    },
+    "buseta": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:buseta"
+            }
+          }
+        }
+      }
+    },
+    "bicicleta": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "garage:bicicleta"
+            }
+          }
+        }
+      }
     }
   },
   "requirements": [
@@ -133,6 +175,15 @@
     ],
     [
       "chalupa"
+    ],
+    [
+      "taxi"
+    ],
+    [
+      "buseta"
+    ],
+    [
+      "bicicleta"
     ]
   ]
 }

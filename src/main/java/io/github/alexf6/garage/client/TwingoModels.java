@@ -41,7 +41,7 @@ public final class TwingoModels {
 
     public static final String[] WHEELS = {"wheel_fl", "wheel_fr", "wheel_bl", "wheel_br"};
     private static final int FRONT_WHEELS = 2;
-    private static final String CHASSIS = "chassis";
+    static final String CHASSIS = "chassis";
     private static final String STEERING_WHEEL = "steering_wheel";
 
     private static final float HOOD_PITCH = 0.24F;
@@ -124,6 +124,11 @@ public final class TwingoModels {
 
     /** Capa TRIM: chasis, bómperes, faros, calcomanías, interior detallado, vidrios translúcidos y ruedas. */
     public static LayerDefinition createTrimLayer() {
+        return LayerDefinition.create(trimMesh(), 256, 256);
+    }
+
+    /** Las piezas de la capa TRIM; el taxi le añade su letrero. */
+    static MeshDefinition trimMesh() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition chassis = root.addOrReplaceChild(CHASSIS, CubeListBuilder.create(), at(0.0F, 24.0F, 0.0F));
@@ -262,7 +267,7 @@ public final class TwingoModels {
             ModelKit.addOctagonWheel(root, mount.name(), at(mount.x(), 16.0F, mount.z()), WHEEL_RING, hubs);
         }
 
-        return LayerDefinition.create(mesh, 256, 256);
+        return mesh;
     }
 
     /**

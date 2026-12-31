@@ -13,6 +13,12 @@
 	"entity.garage.twingo": "Renault Twingo",
 	"item.garage.chalupa": "Chalupa",
 	"entity.garage.chalupa": "Chalupa",
+	"item.garage.taxi": "Taxi",
+	"entity.garage.taxi": "Taxi",
+	"item.garage.buseta": "Colectivo",
+	"entity.garage.buseta": "Colectivo",
+	"item.garage.bicicleta": "Bicicleta",
+	"entity.garage.bicicleta": "Bicicleta",
 	"item.garage.motor_reforzado": "Motor reforzado",
 	"item.garage.motor_reforzado.tooltip": "20 %% más de velocidad y mejor arranque",
 	"item.garage.tanque_grande": "Tanque grande",
@@ -35,7 +41,8 @@
 	"message.garage.upgrade.useless": "A este vehículo no le sirve: %s",
 	"subtitles.garage.chiva_radio": "Suena la radio del vehículo",
 	"subtitles.garage.horn": "Un vehículo toca bocina",
-	"modmenu.descriptionTranslation.garage": "Vehículos para Minecraft: un Jeep Willys, una moto Enduro Yamaha XTZ 125, un motocarro Bajaj RE (Torito), un motocarguero de 200cc con platón de 54 casillas, una Chiva colombiana de 8 asientos, un Renault Twingo y una Chalupa fluvial colombiana, con combustible, baúl, colores y bocina.",
+	"subtitles.garage.bell": "Suena el timbre de una bicicleta",
+	"modmenu.descriptionTranslation.garage": "Vehículos para Minecraft: un Jeep Willys, una moto, un motocarro, un motocarguero, una chiva colombiana, un Twingo, un taxi, un colectivo, una bicicleta y una chalupa de río, con combustible, baúl, colores, mejoras y bocina.",
 	"advancements.garage.root.title": "Listos los motores",
 	"advancements.garage.root.description": "Fabricá un vehículo o compráselo al mecánico, si tenés comerciocriollo",
 	"advancements.garage.first_ride.title": "Súbale que hay puesto",
@@ -52,6 +59,8 @@
 	"advancements.garage.ride_chiva.description": "Subite a una chiva",
 	"advancements.garage.ride_chalupa.title": "Río abajo",
 	"advancements.garage.ride_chalupa.description": "Subite a una chalupa",
+	"advancements.garage.ride_bicicleta.title": "Escarabajo",
+	"advancements.garage.ride_bicicleta.description": "Subite a una bicicleta, como los escaladores colombianos",
 	"advancements.garage.ride_all.title": "Pase en todas las categorías",
-	"advancements.garage.ride_all.description": "Subite a los siete vehículos"
+	"advancements.garage.ride_all.description": "Subite a los diez vehículos"
 }

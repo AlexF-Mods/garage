@@ -94,5 +94,16 @@
     "sounds": [
       "garage:horn/chalupa"
     ]
+  },
+  "engine.bicycle.roll": {
+    "sounds": [
+      "garage:engine/bicycle_roll"
+    ]
+  },
+  "horn.bicycle": {
+    "subtitle": "subtitles.garage.bell",
+    "sounds": [
+      "garage:horn/bicycle"
+    ]
   }
 }

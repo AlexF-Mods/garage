@@ -56,11 +56,11 @@ class UpgradeSetTest {
 
     @Test
     void soloSePonenLasQueSirven() {
-        assertFalse(VehicleUpgrade.BAUL_AMPLIADO.fits(6, false), "un baúl de 54 ya no crece");
-        assertFalse(VehicleUpgrade.LLANTAS_TACO.fits(4, true), "una lancha no lleva llantas");
-        assertTrue(only(VehicleUpgrade.MOTOR_REFORZADO).with(VehicleUpgrade.TANQUE_GRANDE).isComplete(6, true));
-        assertFalse(only(VehicleUpgrade.MOTOR_REFORZADO).with(VehicleUpgrade.TANQUE_GRANDE).isComplete(6, false));
-        assertFalse(UpgradeSet.NONE.isComplete(6, true));
+        assertFalse(VehicleUpgrade.BAUL_AMPLIADO.fits(6, false, true), "un baúl de 54 ya no crece");
+        assertFalse(VehicleUpgrade.LLANTAS_TACO.fits(4, true, true), "una lancha no lleva llantas");
+        assertTrue(only(VehicleUpgrade.MOTOR_REFORZADO).with(VehicleUpgrade.TANQUE_GRANDE).isComplete(6, true, true));
+        assertFalse(only(VehicleUpgrade.MOTOR_REFORZADO).with(VehicleUpgrade.TANQUE_GRANDE).isComplete(6, false, true));
+        assertFalse(UpgradeSet.NONE.isComplete(6, true, true));
     }
 
     @Test

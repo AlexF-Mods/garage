@@ -6,6 +6,7 @@ Todos los cambios notables de este mod se documentan aquí. El formato sigue
 ## [Unreleased]
 
 ### Added
+- Mejoras de vehículo: motor reforzado, tanque grande, baúl ampliado y llantas de taco. Se montan con clic derecho, se conservan al romper el vehículo y tienen receta y dos logros. Cliente y servidor deben ser de la misma versión.
 - Siete logros en una pestaña propia.
 - Traducciones `es_co` y `es_mx`: en esos idiomas el mod salía en inglés.
 - Mantener `R` 0,75 s apaga la radio al instante (pulsación corta sigue cambiando de pista); lógica en `HoldDetector` con tests.

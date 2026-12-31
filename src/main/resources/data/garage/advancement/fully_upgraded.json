@@ -1,0 +1,25 @@
+{
+  "parent": "garage:upgrade",
+  "display": {
+    "icon": {
+      "id": "garage:llantas_taco"
+    },
+    "title": {
+      "translate": "advancements.garage.fully_upgraded.title"
+    },
+    "description": {
+      "translate": "advancements.garage.fully_upgraded.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

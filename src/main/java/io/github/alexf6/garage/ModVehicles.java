@@ -1,5 +1,7 @@
 package io.github.alexf6.garage;
 
+import io.github.alexf6.garage.upgrade.ModUpgrades;
+import io.github.alexf6.garage.upgrade.UpgradeSet;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -50,7 +52,10 @@ public final class ModVehicles {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CREATIVE_TAB, FabricCreativeModeTab.builder()
                 .icon(() -> new ItemStack(item(VehicleSpecs.CHIVA)))
                 .title(Component.translatable("itemGroup.garage.main"))
-                .displayItems((params, output) -> VehicleSpecs.ALL.forEach(spec -> output.accept(item(spec))))
+                .displayItems((params, output) -> {
+                    VehicleSpecs.ALL.forEach(spec -> output.accept(item(spec)));
+                    ModUpgrades.items().forEach(output::accept);
+                })
                 .build());
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(tab -> VehicleSpecs.ALL.forEach(spec -> tab.accept(item(spec))));
@@ -69,12 +74,13 @@ public final class ModVehicles {
         return lookup(spec).item();
     }
 
-    /** Ítem de un vehículo que conserva el color de la carrocería (componente vanilla dyed_color). */
-    public static ItemStack stack(VehicleSpec spec, int rgb) {
+    /** Ítem de un vehículo que conserva el color de la carrocería (componente vanilla dyed_color) y las mejoras. */
+    public static ItemStack stack(VehicleSpec spec, int rgb, UpgradeSet upgrades) {
         ItemStack stack = new ItemStack(item(spec));
         if (rgb != spec.defaultColor()) {
             stack.set(DataComponents.DYED_COLOR, new DyedItemColor(rgb));
         }
+        if (!upgrades.isEmpty()) stack.set(ModUpgrades.COMPONENT, upgrades);
         return stack;
     }
 

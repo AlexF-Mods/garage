@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.github.alexf6.garage.upgrade.VehicleUpgrade;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -92,6 +93,20 @@ class VehicleResourcesTest {
     }
 
     @Test
+    void cadaMejoraTieneTextosIconoYReceta() throws Exception {
+        for (VehicleUpgrade upgrade : VehicleUpgrade.values()) {
+            String id = upgrade.id();
+            assertExists("assets/garage/items/" + id + ".json");
+            assertExists("assets/garage/models/item/" + id + ".json");
+            assertExists("assets/garage/textures/item/" + id + ".png");
+            assertEquals("garage:" + id, json("data/garage/recipe/" + id + ".json").getAsJsonObject("result").get("id").getAsString());
+            JsonObject strings = json("assets/garage/lang/en_us.json");
+            assertTrue(strings.has("item.garage." + id), id);
+            assertTrue(strings.has("item.garage." + id + ".tooltip"), id);
+        }
+    }
+
+    @Test
     void todosLosIdiomasTienenLasMismasClaves() throws Exception {
         Set<String> base = json("assets/garage/lang/en_us.json").keySet();
         for (String lang : LANGS) {
@@ -107,7 +122,7 @@ class VehicleResourcesTest {
 
     @Test
     void cadaLogroTieneTextosYElDeSubirseATodosLosIncluye() throws Exception {
-        for (String name : new String[] {"root", "first_ride", "refuel", "paint", "ride_chiva", "ride_chalupa", "ride_all"}) {
+        for (String name : new String[] {"root", "first_ride", "refuel", "paint", "upgrade", "fully_upgraded", "ride_chiva", "ride_chalupa", "ride_all"}) {
             JsonObject strings = json("assets/garage/lang/en_us.json");
             assertExists("data/garage/advancement/" + name + ".json");
             assertTrue(strings.has("advancements.garage." + name + ".title"), name);

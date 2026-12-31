@@ -1,0 +1,25 @@
+{
+  "parent": "garage:paint",
+  "display": {
+    "icon": {
+      "id": "garage:motor_reforzado"
+    },
+    "title": {
+      "translate": "advancements.garage.upgrade.title"
+    },
+    "description": {
+      "translate": "advancements.garage.upgrade.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

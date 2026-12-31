@@ -16,7 +16,8 @@ mod en cliente y servidor.
   Solo se gasta mientras aceleras o retrocedes. El nivel aparece en la barra de acción mientras conduces.
 - **Color:** clic derecho con cualquier tinte.
 - **Baúl / alforja:** shift + clic derecho sobre el vehículo (36 espacios en el Yipao y en la chalupa, 18 en el Twingo y en el motocarro, 54 en el platón del motocarguero y en el capacete de la chiva, y 9 en la moto).
-- **Romperlo:** golpéalo como a un bote. Suelta el ítem con su color y su nombre, y lo que haya en el baúl.
+- **Mejoras:** clic derecho con una mejora en la mano (ver [Mejoras](#mejoras)).
+- **Romperlo:** golpéalo como a un bote. Suelta el ítem con su color, su nombre y sus mejoras, y lo que haya en el baúl.
 
 ### Manejo
 
@@ -35,6 +36,17 @@ mod en cliente y servidor.
 - Desde unos 7 km/h aparta a las criaturas que tiene delante y desde 18 km/h además las lastima. A otros jugadores
   solo los empuja.
 
+### Mejoras
+
+Cada vehículo admite una de cada tipo. No se desmontan: van con el vehículo al romperlo y volver a ponerlo, y salen en la descripción del ítem. Si una no le sirve o ya la tiene, avisa y no se gasta. Con `comerciocriollo`, el mecánico también las vende.
+
+| Mejora | Qué hace | No le sirve a |
+|---|---|---|
+| Motor reforzado (`motor_reforzado`) | 20 % más de velocidad máxima y 35 % más de aceleración | |
+| Tanque grande (`tanque_grande`) | El doble de combustible (20 min) | |
+| Baúl ampliado (`baul_ampliado`) | 18 espacios más, hasta 54 | Motocarguero y chiva, que ya tienen 54 |
+| Llantas de taco (`llantas_taco`) | Frena con un 60 % más de fuerza, derrapa menos y gira más cerrado a velocidad alta | Chalupa |
+
 ### Receta
 
 | Ítem | Receta |
@@ -46,6 +58,10 @@ mod en cliente y servidor.
 | Chiva | `PGP` / `BFB` / `CKC` con tablones de madera (`P`), panel de vidrio (`G`), bloques de hierro (`B`), horno (`F`), cofres (`C`) y lana negra (`K`) |
 | Renault Twingo | `GGG` / `IFI` / `KCK` con panel de vidrio (`G`), lingotes de hierro (`I`), horno (`F`), lana negra (`K`) y cofre (`C`) |
 | Chalupa | `PCP` / `GFG` / `IBI` con tablones de madera (`P`), cofre (`C`), panel de vidrio (`G`), horno (`F`), lingotes (`I`) y cualquier bote vanilla (`B`) |
+| Motor reforzado | `IRI` / `BFB` / `IDI` con bloques de hierro (`I`), bloque de redstone (`R`), varas de blaze (`B`), alto horno (`F`) y diamante (`D`) |
+| Tanque grande | `III` / `BCB` / `III` con lingotes de hierro (`I`), cubos (`B`) y bloque de cobre (`C`) |
+| Baúl ampliado | `LCL` / `CIC` / `LCL` con cuero (`L`), cofres (`C`) y bloque de hierro (`I`) |
+| Llantas de taco | `KSK` / `SIS` / `KSK` con bloques de algas secas (`K`), bolas de slime (`S`) y bloque de hierro (`I`) |
 
 ## Configuración
 
@@ -68,7 +84,7 @@ Las velocidades van en bloques/tick (1 b/t = 72 km/h) y los factores son lo que 
 
 | Clave | Por defecto | Rango | Qué hace |
 |---|---|---|---|
-| `maxFuel` | 12000 | 1 a 1 000 000 | Ticks de acelerador con el tanque lleno |
+| `maxFuel` | 12000 | 1 a 1 000 000 | Ticks de acelerador con el tanque lleno (el doble con el tanque grande) |
 | `fuelPerItem` | 1600 | 0 a `maxFuel` | Ticks que suma cada carbón |
 | `tuning.maxSpeed` / `maxReverse` | 0.6 / 0.2 | mayor que 0, hasta 3 | Velocidad máxima hacia adelante / en reversa (b/t) |
 | `tuning.accel` / `reverseAccel` | 0.03 / 0.02 | mayor que 0, hasta 1 | Aceleración al arrancar (se suaviza al acercarse al máximo) |
@@ -130,6 +146,8 @@ movimiento observado, así que se ven igual para todos sin paquetes extra.
 | `VehicleSpec`, `VehicleSpecs` | Datos de cada vehículo (tamaño, asientos, color, baúl, ruedas, tonos, bocina, inclinación, manejo) y catálogo `ALL` |
 | `ModVehicles`, `VehicleItem` | Registro de la entidad y el ítem de cada `VehicleSpec` (desde `onInitialize`) e ítem que lo pone conservando color y nombre |
 | `RunOverPusher`, `DismountLocator` | Atropello y empuje de criaturas (servidor, con la velocidad acotada) y punto por donde baja cada pasajero |
+| `upgrade/VehicleUpgrade`, `UpgradeSet` | Las mejoras y lo que cambian (manejo, filas de baúl, tanque): lógica pura |
+| `upgrade/ModUpgrades`, `UpgradeItem` | Registro de los ítems de mejora y del componente `garage:upgrades`, que las guarda en el ítem del vehículo |
 | `physics/VehiclePhysics` | Funciones puras del manejo: velocidad, volante, giro tipo bicicleta y derrape |
 | `physics/VehicleMath` | Funciones puras de la entidad: rumbo, giro directo, salida, empuje, rodado, dirección visual y combustible |
 | `physics/VehicleTuning`, `VehicleInput` | Parámetros de un vehículo (`WILLYS`, `ENDURO`, `MOTOCARRO`, `MOTOCARGUERO`, `CHIVA`, `TWINGO`, `CHALUPA`) con sus límites, y entrada inmutable del conductor |
@@ -159,6 +177,8 @@ Para agregar otro vehículo:
 
 No hace falta tocar `VehiclePhysics`, `MotorVehicleEntity`, `ModVehicles` ni `GarageClient`. `ClientVehicles` falla al
 arrancar si falta la entrada de algún vehículo.
+
+Para agregar una mejora: una entrada **al final** de `VehicleUpgrade` (el orden es el bit que se sincroniza), su efecto en `UpgradeSet`, su icono y receta en `tools/build_upgrades.py` y sus textos en `lang/`.
 
 Reglas del modelo: las piezas solo se tocan, nunca se solapan con caras en el mismo plano (si no, parpadean). Todo lo
 que no son ruedas cuelga de `chassis`, para que la suspensión mueva la carrocería sin mover las ruedas.

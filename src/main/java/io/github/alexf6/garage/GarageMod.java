@@ -4,6 +4,7 @@ import io.github.alexf6.garage.config.GarageConfig;
 import io.github.alexf6.garage.network.HornPayload;
 import io.github.alexf6.garage.network.RadioPayload;
 import io.github.alexf6.garage.network.TuningSyncPayload;
+import io.github.alexf6.garage.upgrade.ModUpgrades;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -23,6 +24,7 @@ public class GarageMod implements ModInitializer {
     @Override
     public void onInitialize() {
         GarageConfig.load(FabricLoader.getInstance().getConfigDir().resolve(GarageConfig.FILE_NAME));
+        ModUpgrades.register();
         ModVehicles.register();
 
         PayloadTypeRegistry.clientboundPlay().register(TuningSyncPayload.TYPE, TuningSyncPayload.CODEC);

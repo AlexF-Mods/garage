@@ -28,7 +28,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
  */
 public abstract class ChestVehicleEntity extends VehicleEntity implements ContainerEntity, HasCustomInventoryScreen {
 
-    private final int containerRows;
+    private int containerRows;
     private NonNullList<ItemStack> itemStacks;
     private ResourceKey<LootTable> lootTable;
     private long lootTableSeed;
@@ -38,6 +38,17 @@ public abstract class ChestVehicleEntity extends VehicleEntity implements Contai
         super(type, level);
         this.containerRows = containerRows;
         this.itemStacks = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
+    }
+
+    /** Cambia el tamaño del baúl y conserva lo que hay dentro; al achicarlo, lo que no quepa se pierde. */
+    protected void setContainerRows(int rows) {
+        if (rows == this.containerRows) return;
+        NonNullList<ItemStack> previous = this.itemStacks;
+        this.containerRows = rows;
+        clearItemStacks();
+        for (int i = 0; i < Math.min(previous.size(), this.itemStacks.size()); i++) {
+            this.itemStacks.set(i, previous.get(i));
+        }
     }
 
     @Override

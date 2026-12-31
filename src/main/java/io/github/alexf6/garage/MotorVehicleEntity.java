@@ -7,8 +7,13 @@ import io.github.alexf6.garage.physics.VehicleInput;
 import io.github.alexf6.garage.physics.VehicleMath;
 import io.github.alexf6.garage.physics.VehiclePhysics;
 import io.github.alexf6.garage.physics.VehicleTuning;
+import io.github.alexf6.garage.upgrade.ModUpgrades;
+import io.github.alexf6.garage.upgrade.UpgradeItem;
+import io.github.alexf6.garage.upgrade.UpgradeSet;
+import io.github.alexf6.garage.upgrade.VehicleUpgrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -68,6 +73,8 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
             SynchedEntityData.defineId(MotorVehicleEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Byte> DATA_RADIO_TRACK =
             SynchedEntityData.defineId(MotorVehicleEntity.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Integer> DATA_UPGRADES =
+            SynchedEntityData.defineId(MotorVehicleEntity.class, EntityDataSerializers.INT);
 
     private final VehicleSpec spec;
     private final RunOverPusher runOverPusher = new RunOverPusher();
@@ -78,6 +85,9 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
     private int lastFuelPercent = -1;
     private int fuelHudPausedUntil; // tick hasta el que el combustible no pisa el mensaje de la radio
     private int hornCooldown;
+    private VehicleTuning baseTuning; // manejo de fábrica con el que se calculó upgradedTuning
+    private int tuningMask;
+    private VehicleTuning upgradedTuning;
 
     private final VehicleAnimation animation;
     private double forwardSpeed; // observada (bloques/tick); la usan el sonido, la animación y el empuje
@@ -94,8 +104,20 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         return spec;
     }
 
-    /** Manejo de este vehículo; en el cliente manda el del servidor al que está conectado, si lo envió. */
+    /** Manejo de este vehículo con sus mejoras. Se pide varias veces por tick: solo se recalcula si algo cambió. */
     public VehicleTuning tuning() {
+        VehicleTuning base = factoryTuning();
+        int mask = this.entityData.get(DATA_UPGRADES);
+        if (base != baseTuning || mask != tuningMask) {
+            baseTuning = base;
+            tuningMask = mask;
+            upgradedTuning = new UpgradeSet(mask).apply(base);
+        }
+        return upgradedTuning;
+    }
+
+    /** Manejo sin mejoras; en el cliente manda el del servidor al que está conectado, si lo envió. */
+    private VehicleTuning factoryTuning() {
         if (level().isClientSide()) {
             VehicleTuning synced = SyncedTunings.get(spec.id());
             if (synced != null) return synced;
@@ -120,6 +142,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         builder.define(DATA_FUEL, 0);
         builder.define(DATA_COLOR, 0); // el color de verdad lo fija el constructor, cuando ya hay spec
         builder.define(DATA_RADIO_TRACK, (byte) 0);
+        builder.define(DATA_UPGRADES, 0);
     }
 
     public int getFuel() {
@@ -127,7 +150,21 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
     }
 
     public void setFuel(int fuel) {
-        this.entityData.set(DATA_FUEL, Mth.clamp(fuel, 0, GarageConfig.get().maxFuel()));
+        this.entityData.set(DATA_FUEL, Mth.clamp(fuel, 0, maxFuel()));
+    }
+
+    /** Capacidad del tanque en ticks de acelerador; sale de la config, así que solo vale en el servidor. */
+    private int maxFuel() {
+        return getUpgrades().maxFuel(GarageConfig.get().maxFuel());
+    }
+
+    public UpgradeSet getUpgrades() {
+        return new UpgradeSet(this.entityData.get(DATA_UPGRADES));
+    }
+
+    public void setUpgrades(UpgradeSet upgrades) {
+        this.entityData.set(DATA_UPGRADES, upgrades.mask());
+        setContainerRows(upgrades.rows(spec.containerRows()));
     }
 
     public int getColor() {
@@ -154,6 +191,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
+        if (!getUpgrades().isEmpty()) output.store("Upgrades", ModUpgrades.CODEC, getUpgrades());
         output.putInt("Fuel", getFuel());
         output.putInt("Color", getColor());
         if (spec.hasRadio()) output.putInt("RadioTrack", getRadioTrack());
@@ -161,6 +199,8 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
+        // Antes que el baúl y el combustible: deciden cuánto cabe en cada uno
+        setUpgrades(input.read("Upgrades", ModUpgrades.CODEC).orElse(UpgradeSet.NONE));
         super.readAdditionalSaveData(input);
         setFuel(input.getIntOr("Fuel", 0));
         setColor(input.getIntOr("Color", defaultColor()));
@@ -311,7 +351,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         if (this.tickCount < fuelHudPausedUntil) return;
 
         // Solo manda paquete si cambia el porcentaje o antes de que se borre la action bar
-        int percent = VehicleMath.fuelPercent(getFuel(), GarageConfig.get().maxFuel());
+        int percent = VehicleMath.fuelPercent(getFuel(), maxFuel());
         if (percent != lastFuelPercent || this.tickCount % FUEL_HUD_INTERVAL == 0) {
             lastFuelPercent = percent;
             player.sendSystemMessage(Component.translatable("message.garage.fuel", percent), true);
@@ -398,16 +438,16 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
 
     @Override
     public ItemStack getPickResult() {
-        return ModVehicles.stack(spec, getColor());
+        return ModVehicles.stack(spec, getColor(), getUpgrades());
     }
 
-    /** Igual que VehicleEntity.destroy, pero el item soltado conserva el color. */
+    /** Igual que VehicleEntity.destroy, pero el item soltado conserva el color y las mejoras. */
     @Override
     public void destroy(ServerLevel level, Item item) {
         // El override de vanilla pide el ítem, pero aquí siempre es getDropItem(): el ítem sale del spec
         kill(level);
         if (level.getGameRules().get(GameRules.ENTITY_DROPS)) {
-            ItemStack stack = ModVehicles.stack(spec, getColor());
+            ItemStack stack = ModVehicles.stack(spec, getColor(), getUpgrades());
             stack.set(DataComponents.CUSTOM_NAME, getCustomName());
             spawnAtLocation(level, stack);
         }
@@ -419,7 +459,7 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         chestVehicleDestroyed(source, level, this);
     }
 
-    // --- Interacciones: combustible, tinte, baúl y subir ---------------------------------------
+    // --- Interacciones: mejoras, combustible, tinte, baúl y subir ---------------------------------------
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 hit) {
@@ -431,10 +471,12 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
 
         ItemStack held = player.getItemInHand(hand);
 
+        if (held.getItem() instanceof UpgradeItem item) return install(item.upgrade(), held, player);
+
         if (held.is(ItemTags.FURNACE_MINECART_FUEL)) {
             // El tope del tanque es de la config del servidor: el cliente no lo adivina, solo balancea el brazo
             if (level().isClientSide()) return InteractionResult.SUCCESS;
-            if (getFuel() >= GarageConfig.get().maxFuel()) return InteractionResult.PASS;
+            if (getFuel() >= maxFuel()) return InteractionResult.PASS;
             setFuel(getFuel() + GarageConfig.get().fuelPerItem());
             held.consume(1, player);
             level().playSound(null, getX(), getY(), getZ(),
@@ -458,6 +500,31 @@ public class MotorVehicleEntity extends ChestVehicleEntity {
         if (!canAddPassenger(player)) return InteractionResult.PASS;
         if (level().isClientSide()) return InteractionResult.SUCCESS;
         return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
+    }
+
+    /** Monta una mejora y la gasta. Si no sirve o ya está puesta, avisa y la deja en la mano. */
+    private InteractionResult install(VehicleUpgrade upgrade, ItemStack held, Player player) {
+        if (!(level() instanceof ServerLevel level) || !(player instanceof ServerPlayer serverPlayer)) {
+            return InteractionResult.SUCCESS;
+        }
+        Component name = held.getItemName();
+        String problem = getUpgrades().has(upgrade) ? "repeated"
+                : !upgrade.fits(spec.containerRows(), spec.watercraft()) ? "useless" : null;
+        if (problem != null) {
+            serverPlayer.sendSystemMessage(Component.translatable("message.garage.upgrade." + problem, name), true);
+            return InteractionResult.FAIL;
+        }
+        setUpgrades(getUpgrades().with(upgrade));
+        held.consume(1, player);
+        serverPlayer.sendSystemMessage(Component.translatable("message.garage.upgrade.installed", name), true);
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.SMITHING_TABLE_USE, SoundSource.NEUTRAL, 1.0F, 1.0F);
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY(0.5), getZ(), 16,
+                getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.0);
+        GarageAchievements.award(serverPlayer, "upgrade");
+        if (getUpgrades().isComplete(spec.containerRows(), spec.watercraft())) {
+            GarageAchievements.award(serverPlayer, "fully_upgraded");
+        }
+        return InteractionResult.SUCCESS;
     }
 
     // --- Asientos --------------------------------------------------------------------------

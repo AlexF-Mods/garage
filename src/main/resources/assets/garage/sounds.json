@@ -1,0 +1,98 @@
+{
+  "engine.jeep.idle": {
+    "sounds": [
+      "garage:engine/jeep_idle"
+    ]
+  },
+  "engine.jeep.drive": {
+    "sounds": [
+      "garage:engine/jeep_drive"
+    ]
+  },
+  "horn.jeep": {
+    "subtitle": "subtitles.garage.horn",
+    "sounds": [
+      "garage:horn/jeep"
+    ]
+  },
+  "engine.motorcycle.idle": {
+    "sounds": [
+      "garage:engine/motorcycle_idle"
+    ]
+  },
+  "engine.motorcycle.drive": {
+    "sounds": [
+      "garage:engine/motorcycle_drive"
+    ]
+  },
+  "horn.motorcycle": {
+    "subtitle": "subtitles.garage.horn",
+    "sounds": [
+      "garage:horn/motorcycle"
+    ]
+  },
+  "engine.three_wheeler.idle": {
+    "sounds": [
+      "garage:engine/three_wheeler_idle"
+    ]
+  },
+  "engine.three_wheeler.drive": {
+    "sounds": [
+      "garage:engine/three_wheeler_drive"
+    ]
+  },
+  "horn.three_wheeler": {
+    "subtitle": "subtitles.garage.horn",
+    "sounds": [
+      "garage:horn/three_wheeler"
+    ]
+  },
+  "engine.chiva.idle": {
+    "sounds": [
+      "garage:engine/chiva_idle"
+    ]
+  },
+  "engine.chiva.drive": {
+    "sounds": [
+      "garage:engine/chiva_drive"
+    ]
+  },
+  "horn.chiva": {
+    "subtitle": "subtitles.garage.horn",
+    "sounds": [
+      "garage:horn/chiva"
+    ]
+  },
+  "engine.twingo.idle": {
+    "sounds": [
+      "garage:engine/twingo_idle"
+    ]
+  },
+  "engine.twingo.drive": {
+    "sounds": [
+      "garage:engine/twingo_drive"
+    ]
+  },
+  "horn.twingo": {
+    "subtitle": "subtitles.garage.horn",
+    "sounds": [
+      "garage:horn/twingo"
+    ]
+  },
+  "engine.chalupa.idle": {
+    "sounds": [
+      "garage:engine/chalupa_idle"
+    ]
+  },
+  "engine.chalupa.drive": {
+    "sounds": [
+      "garage:engine/chalupa_drive"
+    ]
+  },
+  "horn.chalupa": {
+    "subtitle": "subtitles.garage.horn",
+    "sounds": [
+      "garage:horn/chalupa"
+    ]
+  }
+}

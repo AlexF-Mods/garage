@@ -34,6 +34,7 @@
 	"message.garage.upgrade.repeated": "Este vehículo ya la tiene: %s",
 	"message.garage.upgrade.useless": "A este vehículo no le sirve: %s",
 	"subtitles.garage.chiva_radio": "Suena la radio del vehículo",
+	"subtitles.garage.horn": "Un vehículo toca el claxon",
 	"modmenu.descriptionTranslation.garage": "Vehículos para Minecraft: un Jeep Willys, una moto Enduro Yamaha XTZ 125, un motocarro Bajaj RE, un motocarguero de 200cc con platón de 54 casillas, una Chiva colombiana de 8 asientos, un Renault Twingo y una Chalupa fluvial colombiana, con combustible, baúl, colores y bocina.",
 	"advancements.garage.root.title": "Listos los motores",
 	"advancements.garage.root.description": "Fabrica un vehículo o cómpraselo al mecánico, si tienes comerciocriollo",
